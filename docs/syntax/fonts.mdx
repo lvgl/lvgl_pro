@@ -43,7 +43,7 @@ For example:
 ```xml
 <globals>
  <fonts>
-   <bin as_file="false" name="medium" src_path="path/to/file.ttf" range="0x20-0x7f" symbols="°" size="24"/>
+   <bin as_file="false" name="medium" src_path="path/to/file.ttf" range="0x30-0x39,0x100-0x200" symbols="°" size="24"/>
 
    <tiny_ttf as_file="false" name="big" src_path="path/to/file.ttf" size="48"/>
  </fonts>
@@ -123,7 +123,7 @@ Binary fonts can either reference:
 
 Binary fonts also support selecting a subset of characters:
 
-- **`range`** — For example, `"0x30-0x39 0x100-0x200"` to specify Unicode ranges to include. The default is `"0x20-0x7F"` to cover the ASCII range.
+- **`range`** — For example, `"0x30-0x39,0x100-0x200"` to specify Unicode ranges to include. The default is `"0x20-0x7F"` to cover the ASCII range.
 - **`symbols`** — List of extra characters to add, e.g., `"°ÁŐÚ"`. Can be used together with `range`. Default is empty (no extras).
 
 ### `tiny_ttf`

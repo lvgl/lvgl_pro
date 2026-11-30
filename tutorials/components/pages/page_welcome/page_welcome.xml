@@ -1,0 +1,82 @@
+<component>
+	<api>
+		<prop name="index" type="int" default="-1" help="Set by content_area" />
+	</api>
+
+	<view
+		extends="page"
+		index="{index}"
+		title="Welcome"
+		subtitle="An eight page tour of LVGL Pro XML. Use the sidebar, or the up and down buttons of the device."
+	>
+		<!-- Warning: the pages that call custom C need a fresh build of the preview -->
+		<lv_obj
+			width="100%"
+			height="content"
+			style_bg_color="{color_alert_soft}"
+			style_bg_opa="100%"
+			style_border_width="1"
+			style_border_color="{color_alert}"
+			style_radius="{radius_md}"
+			style_pad_all="{space_md}"
+		>
+			<lv_label
+				width="100%"
+				long_mode="wrap"
+				text="Press Ctrl+B first to recompile the project. Without it, the custom C code of this tour does not run in the preview."
+				style_text_color="{color_alert}"
+			>
+				<style name="style_body" />
+			</lv_label>
+		</lv_obj>
+
+		<!-- Four cards, two per row -->
+		<lv_obj
+			width="100%"
+			height="content"
+			flex_flow="row_wrap"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="0"
+			style_pad_row="{space_md}"
+			style_flex_main_place="space_between"
+		>
+			<card title="Components" width="47%">
+				<lv_label
+					width="100%"
+					long_mode="wrap"
+					text="Build the UI from reusable components, like the cards on this page."
+				>
+					<style name="style_body" />
+				</lv_label>
+			</card>
+			<card title="Many features" width="47%">
+				<lv_label
+					width="100%"
+					long_mode="wrap"
+					text="Data binding, styles, animations, translations and multiple targets."
+				>
+					<style name="style_body" />
+				</lv_label>
+			</card>
+			<card title="C code" width="47%">
+				<lv_label
+					width="100%"
+					long_mode="wrap"
+					text="Export readable C code that compiles for any MCU or MPU."
+				>
+					<style name="style_body" />
+				</lv_label>
+			</card>
+			<card title="XML at runtime" width="47%">
+				<lv_label
+					width="100%"
+					long_mode="wrap"
+					text="Load the XML on the device and update the UI without a firmware update."
+				>
+					<style name="style_body" />
+				</lv_label>
+			</card>
+		</lv_obj>
+	</view>
+</component>

@@ -1,0 +1,66 @@
+<component>
+	<view
+		extends="lv_obj"
+		width="{sidebar_width}"
+		height="100%"
+		flex_flow="column"
+		style_bg_color="{color_sidebar}"
+		style_radius="0"
+		style_border_width="0"
+		style_pad_all="12"
+		style_pad_row="4"
+	>
+		<!-- The logo. globals.xml picks the full logo or the square mark for the target -->
+		<lv_image
+			src="logo"
+			style_pad_left="6"
+			style_pad_top="4"
+			style_pad_bottom="12"
+		/>
+
+		<!-- One item per page. A click writes subject_page -->
+		<nav_item
+			name="nav_welcome"
+			index="0"
+			icon="icon_home"
+			text="Welcome"
+		/>
+		<nav_item
+			name="nav_hello"
+			index="1"
+			icon="icon_code"
+			text="Hello world"
+		/>
+		<nav_item
+			name="nav_binding"
+			index="2"
+			icon="icon_volume"
+			text="Data binding"
+		/>
+		<nav_item name="nav_styles" index="3" icon="icon_star" text="Styles" />
+		<nav_item
+			name="nav_layouts"
+			index="4"
+			icon="icon_layout"
+			text="Layouts"
+		/>
+		<nav_item
+			name="nav_animations"
+			index="5"
+			icon="icon_play"
+			text="Animations"
+		/>
+		<nav_item
+			name="nav_language"
+			index="6"
+			icon="icon_globe"
+			text="Language"
+		/>
+		<nav_item
+			name="nav_c"
+			index="7"
+			icon="icon_settings"
+			text="C integration"
+		/>
+	</view>
+</component>

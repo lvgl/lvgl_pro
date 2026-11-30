@@ -1,9 +1,73 @@
-<project name="tutorials" lvgl_version="9.6.0" theme="default">
+<project name="tutorial" theme="default" lvgl_version="9.6.0">
 	<targets>
-		<target name="target1">
-			<display width="480" height="320" />
-			<memory name="int_ram" size="1MB" />
-			<memory name="int_flash" size="2MB" bandwidth="100MB/s" />
+		<!-- The first target is used by the CLI, the tests and the simulator window -->
+		<target name="landscape">
+			<display width="800" height="480">
+				<!-- Picture of the device around the display. Its up and down buttons send arrow keys -->
+				<overlay
+					image_src_path="images/device_landscape.png"
+					viewport_x="53"
+					viewport_y="51"
+				>
+					<button_overlay
+						name="UP"
+						help="Previous page"
+						key="arrow_up"
+						x="901"
+						y="184"
+						w="81"
+						h="81"
+						color="0x6366F1"
+					/>
+					<button_overlay
+						name="DOWN"
+						help="Next page"
+						key="arrow_down"
+						x="901"
+						y="320"
+						w="81"
+						h="81"
+						color="0x6366F1"
+					/>
+				</overlay>
+			</display>
+			<!-- Memory regions, used by <fonts memory="..."> in globals.xml -->
+			<memory name="int_flash" size="2MB" />
+			<memory name="ext_flash" size="16MB" bandwidth="40MB/s" />
+		</target>
+
+		<!-- A 480x480 display -->
+		<target name="square">
+			<display width="480" height="480">
+				<!-- The same device picture, for the square display -->
+				<overlay
+					image_src_path="images/device_square.png"
+					viewport_x="76"
+					viewport_y="52"
+				>
+					<button_overlay
+						name="UP"
+						help="Previous page"
+						key="arrow_up"
+						x="629"
+						y="190"
+						w="79"
+						h="79"
+						color="0x6366F1"
+					/>
+					<button_overlay
+						name="DOWN"
+						help="Next page"
+						key="arrow_down"
+						x="629"
+						y="311"
+						w="79"
+						h="79"
+						color="0x6366F1"
+					/>
+				</overlay>
+			</display>
+			<memory name="int_flash" size="1MB" />
 		</target>
 	</targets>
 </project>

@@ -1,0 +1,79 @@
+<component>
+	<!-- Every page passes its index, title and subtitle -->
+	<api>
+		<prop
+			name="index"
+			type="int"
+			default="-1"
+			help="Visible when subject_page equals this. -1 (e.g. in the Editor preview): always visible"
+		/>
+		<prop name="title" type="string" help="Heading of the page" />
+		<prop
+			name="subtitle"
+			type="string"
+			default=""
+			help="One line under the heading"
+		/>
+	</api>
+
+	<!-- Slide up and fade in -->
+	<animations>
+		<timeline name="timeline_show">
+			<animation
+				target="self"
+				prop="translate_y"
+				start="16"
+				end="0"
+				duration="300"
+				easing="ease_out"
+			/>
+			<animation
+				target="self"
+				prop="opa"
+				start="0"
+				end="255"
+				duration="300"
+			/>
+		</timeline>
+	</animations>
+
+	<!-- Hidden unless subject_page equals index. -1 means always visible, e.g. in the Editor -->
+	<view
+		extends="lv_obj"
+		width="100%"
+		height="100%"
+		flex_flow="column"
+		hidden="{index != -1 AND subject_page != index}"
+		style_bg_opa="0"
+		style_border_width="0"
+		style_pad_all="0"
+		style_pad_row="{space_md}"
+		overflow_visible="true"
+		ext_draw_size="8"
+	>
+		<!-- Play timeline_show every time this page becomes the active one -->
+		<play_timeline_event
+			trigger="{subject_page == index}"
+			target="self"
+			timeline="timeline_show"
+		/>
+
+		<!-- Title and subtitle. The content of the page is added after this -->
+		<lv_obj
+			width="100%"
+			height="content"
+			flex_flow="column"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="0"
+			style_pad_row="4"
+		>
+			<lv_label text="{title}">
+				<style name="style_title" />
+			</lv_label>
+			<lv_label text="{subtitle}" width="100%" long_mode="wrap">
+				<style name="style_subtitle" />
+			</lv_label>
+		</lv_obj>
+	</view>
+</component>

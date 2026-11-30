@@ -1,0 +1,105 @@
+<component>
+	<!-- Height of the bars at the start and the end of the animation -->
+	<consts>
+		<int name="bar_low" value="24" />
+		<int name="bar_high" value="120" />
+		<int name="delay" value="120" />
+	</consts>
+
+	<!-- A rounded accent bar -->
+	<styles>
+		<style
+			name="style_bar"
+			bg_color="{color_accent}"
+			bg_opa="100%"
+			radius="6"
+			border_width="0"
+			pad_all="0"
+			width="28"
+			height="{bar_low}"
+		/>
+	</styles>
+
+	<!-- The bars grow one after the other -->
+	<animations>
+		<timeline name="timeline_wave">
+			<animation
+				target="bar_1"
+				prop="height"
+				start="{bar_low}"
+				end="{bar_high}"
+				duration="400"
+				easing="overshoot"
+			/>
+			<animation
+				target="bar_2"
+				prop="height"
+				start="{bar_low}"
+				end="{bar_high}"
+				duration="400"
+				delay="{delay * 1}"
+				easing="overshoot"
+			/>
+			<animation
+				target="bar_3"
+				prop="height"
+				start="{bar_low}"
+				end="{bar_high}"
+				duration="400"
+				delay="{delay * 2}"
+				easing="overshoot"
+			/>
+			<animation
+				target="bar_4"
+				prop="height"
+				start="{bar_low}"
+				end="{bar_high}"
+				duration="400"
+				delay="{delay * 3}"
+				easing="overshoot"
+			/>
+			<animation
+				target="bar_5"
+				prop="height"
+				start="{bar_low}"
+				end="{bar_high}"
+				duration="400"
+				delay="{delay * 4}"
+				easing="overshoot"
+			/>
+		</timeline>
+	</animations>
+
+	<!-- Five bars aligned to the bottom -->
+	<view
+		extends="lv_obj"
+		width="100%"
+		height="{bar_high}"
+		flex_flow="row"
+		style_bg_opa="0"
+		style_border_width="0"
+		style_pad_all="0"
+		style_pad_column="{space_md}"
+		style_flex_main_place="center"
+		style_flex_cross_place="end"
+		style_flex_track_place="end"
+		overflow_visible="true"
+		ext_draw_size="24"
+	>
+		<lv_obj name="bar_1">
+			<style name="style_bar" />
+		</lv_obj>
+		<lv_obj name="bar_2">
+			<style name="style_bar" />
+		</lv_obj>
+		<lv_obj name="bar_3">
+			<style name="style_bar" />
+		</lv_obj>
+		<lv_obj name="bar_4">
+			<style name="style_bar" />
+		</lv_obj>
+		<lv_obj name="bar_5">
+			<style name="style_bar" />
+		</lv_obj>
+	</view>
+</component>

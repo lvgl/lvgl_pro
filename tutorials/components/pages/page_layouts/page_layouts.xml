@@ -1,0 +1,146 @@
+<component>
+	<api>
+		<prop name="index" type="int" default="-1" help="Set by content_area" />
+	</api>
+
+	<styles>
+		<!-- A transparent row container -->
+		<style
+			name="style_row"
+			bg_opa="0"
+			border_width="0"
+			pad_all="0"
+			pad_column="{space_sm}"
+		/>
+		<!-- A small rounded label, and its highlighted variant -->
+		<style
+			name="style_chip"
+			bg_color="{color_accent_soft}"
+			bg_opa="100%"
+			text_color="{color_accent}"
+			radius="{radius_md}"
+			pad_hor="12"
+			pad_ver="6"
+			text_font="font_body"
+		/>
+		<style
+			name="style_chip_grow"
+			bg_color="{color_accent}"
+			text_color="0xffffff"
+			text_align="center"
+		/>
+	</styles>
+
+	<view
+		extends="page"
+		index="{index}"
+		title="Layouts"
+		subtitle="Flex places the children in a row or a column. Grid places them in cells."
+	>
+		<!-- Three chips: two at the ends, one in the middle -->
+		<card title="Flex with space_between">
+			<lv_obj
+				width="100%"
+				height="content"
+				flex_flow="row"
+				style_flex_main_place="space_between"
+			>
+				<style name="style_row" />
+				<lv_label text="One">
+					<style name="style_chip" />
+				</lv_label>
+				<lv_label text="Two">
+					<style name="style_chip" />
+				</lv_label>
+				<lv_label text="Three">
+					<style name="style_chip" />
+				</lv_label>
+			</lv_obj>
+		</card>
+
+		<!-- The middle chip takes the remaining space -->
+		<card title="Flex with flex_grow">
+			<lv_obj width="100%" height="content" flex_flow="row">
+				<style name="style_row" />
+				<lv_label text="Fixed">
+					<style name="style_chip" />
+				</lv_label>
+				<lv_label text="flex_grow=1" flex_grow="1">
+					<style name="style_chip" />
+					<style name="style_chip_grow" />
+				</lv_label>
+				<lv_label text="Fixed">
+					<style name="style_chip" />
+				</lv_label>
+			</lv_obj>
+		</card>
+
+		<!-- Three columns: as wide as the content, the rest, and 56 px -->
+		<card title="Grid with content, 1fr and 56 px columns">
+			<lv_obj
+				width="100%"
+				height="content"
+				style_layout="grid"
+				style_grid_column_dsc_array="content 1fr 56"
+				style_grid_row_dsc_array="content content"
+				style_pad_row="12"
+				style_pad_column="{space_md}"
+			>
+				<style name="style_row" />
+
+				<!-- Row 0: the volume -->
+				<lv_label
+					text="Volume"
+					style_grid_cell_column_pos="0"
+					style_grid_cell_row_pos="0"
+				>
+					<style name="style_body" />
+				</lv_label>
+				<lv_bar
+					bind_value="subject_volume"
+					style_grid_cell_column_pos="1"
+					style_grid_cell_row_pos="0"
+					style_grid_cell_x_align="stretch"
+					style_grid_cell_y_align="center"
+				>
+					<style name="style_accent" selector="indicator" />
+				</lv_bar>
+				<lv_label
+					text="{subject_volume . '%'}"
+					style_grid_cell_column_pos="2"
+					style_grid_cell_row_pos="0"
+					style_grid_cell_x_align="end"
+				>
+					<style name="style_body" />
+				</lv_label>
+
+				<!-- Row 1: the current page -->
+				<lv_label
+					text="Page"
+					style_grid_cell_column_pos="0"
+					style_grid_cell_row_pos="1"
+				>
+					<style name="style_body" />
+				</lv_label>
+				<lv_bar
+					bind_value="subject_page"
+					max_value="7"
+					style_grid_cell_column_pos="1"
+					style_grid_cell_row_pos="1"
+					style_grid_cell_x_align="stretch"
+					style_grid_cell_y_align="center"
+				>
+					<style name="style_accent" selector="indicator" />
+				</lv_bar>
+				<lv_label
+					text="{(subject_page + 1) . ' / 8'}"
+					style_grid_cell_column_pos="2"
+					style_grid_cell_row_pos="1"
+					style_grid_cell_x_align="end"
+				>
+					<style name="style_body" />
+				</lv_label>
+			</lv_obj>
+		</card>
+	</view>
+</component>

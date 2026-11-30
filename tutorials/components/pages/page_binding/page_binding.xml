@@ -1,0 +1,80 @@
+<component>
+    <api>
+        <prop name="index" type="int" default="-1" help="Set by content_area"/>
+    </api>
+
+	<view
+		extends="page"
+		index="{index}"
+		title="Data binding"
+		subtitle="One subject, four widgets. Change any of them and the others follow."
+	>
+		<!-- Two cards side by side. They wrap on narrow displays -->
+		<lv_obj
+			width="100%"
+			height="content"
+			flex_flow="row_wrap"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="0"
+			style_pad_row="{space_md}"
+			style_pad_column="{space_md}"
+		>
+			<!-- An arc bound to subject_volume, with the value in the middle -->
+			<card title="Arc" width="content">
+				<lv_arc width="140" height="140" bind_value="subject_volume">
+					<style name="style_accent" selector="indicator" />
+					<style name="style_accent" selector="knob" />
+					<lv_label align="center" text="{subject_volume . '%'}">
+						<style name="style_title" />
+					</lv_label>
+				</lv_arc>
+			</card>
+
+			<!-- A label, a slider and two buttons, all on the same subject -->
+			<card title="Slider and buttons" width="200" flex_grow="1">
+				<lv_label text="{subject_volume . '%'}">
+					<style name="style_big" />
+				</lv_label>
+				<lv_slider
+					width="100%"
+					bind_value="subject_volume"
+					style_margin_ver="8"
+				>
+					<style name="style_accent" selector="indicator" />
+					<style name="style_accent" selector="knob" />
+				</lv_slider>
+				<lv_obj
+					width="100%"
+					height="content"
+					flex_flow="row"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_column="{space_sm}"
+					overflow_visible="true"
+					ext_draw_size="8"
+				>
+					<lv_button name="btn_minus" flex_grow="1">
+						<style name="style_button" />
+						<style name="style_button_pressed" selector="pressed" />
+						<set_subject_event
+							subject="subject_volume"
+							value="{subject_volume - 10}"
+						/>
+						<lv_label text="- 10" align="center" />
+					</lv_button>
+					<lv_button name="btn_plus" flex_grow="1">
+						<style name="style_button" />
+						<style name="style_button_pressed" selector="pressed" />
+						<set_subject_event
+							subject="subject_volume"
+							value="{subject_volume + 10}"
+						/>
+						<lv_label text="+ 10" align="center" />
+					</lv_button>
+				</lv_obj>
+			</card>
+		</lv_obj>
+	</view>
+</component>

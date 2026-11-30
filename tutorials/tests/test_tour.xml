@@ -1,0 +1,88 @@
+<test>
+	<view extends="screen_main" />
+
+	<steps>
+		<!-- Start from a known state -->
+		<subject_set subject="subject_page" value="0" />
+		<subject_set subject="subject_volume" value="40" />
+		<subject_set subject="subject_alert" value="0" />
+		<subject_set subject="subject_language" value="0" />
+		<wait ms="500" />
+		<screenshot_compare path="welcome.png" />
+
+		<!-- Hello world: the page opens and the button can be clicked -->
+		<click_on name="nav_hello" />
+		<wait ms="500" />
+		<subject_compare subject="subject_page" value="1" />
+		<click_on name="btn_hello" />
+		<wait ms="300" />
+		<screenshot_compare path="hello.png" />
+
+		<!-- Data binding: +10 updates subject_volume -->
+		<click_on name="nav_binding" />
+		<wait ms="500" />
+		<subject_compare subject="subject_page" value="2" />
+		<click_on name="btn_plus" />
+		<wait ms="100" />
+		<subject_compare subject="subject_volume" value="50" />
+		<screenshot_compare path="binding.png" />
+
+		<!-- Styles: the switch turns on the alarm style -->
+		<click_on name="nav_styles" />
+		<wait ms="500" />
+		<click_on name="switch_alert" />
+		<wait ms="300" />
+		<subject_compare subject="subject_alert" value="1" />
+		<screenshot_compare path="styles.png" />
+
+		<!-- Layouts -->
+		<click_on name="nav_layouts" />
+		<wait ms="500" />
+		<subject_compare subject="subject_page" value="4" />
+		<screenshot_compare path="layouts.png" />
+
+		<!-- Animations: play the timeline -->
+		<click_on name="nav_animations" />
+		<wait ms="500" />
+		<click_on name="btn_play" />
+		<wait ms="1000" />
+		<screenshot_compare path="animations.png" />
+
+		<!-- Language: each button selects its language -->
+		<click_on name="nav_language" />
+		<wait ms="500" />
+		<click_on name="lang_de" />
+		<wait ms="400" />
+		<subject_compare subject="subject_language" value="1" />
+		<screenshot_compare path="language.png" />
+		<click_on name="lang_zh" />
+		<wait ms="400" />
+		<subject_compare subject="subject_language" value="2" />
+		<screenshot_compare path="language_zh.png" />
+		<click_on name="lang_ar" />
+		<wait ms="400" />
+		<subject_compare subject="subject_language" value="3" />
+		<screenshot_compare path="language_ar.png" />
+		<click_on name="lang_en" />
+		<wait ms="100" />
+
+		<!-- C integration: C writes the message, and the volume changes draw the sparkline -->
+		<click_on name="nav_c" />
+		<wait ms="500" />
+		<subject_compare subject="subject_page" value="7" />
+		<subject_compare
+			subject="subject_c_message"
+			value="Ready. Press the button."
+		/>
+		<subject_set subject="subject_volume" value="20" />
+		<wait ms="1200" />
+		<subject_set subject="subject_volume" value="90" />
+		<wait ms="1000" />
+		<subject_set subject="subject_volume" value="50" />
+		<wait ms="1000" />
+		<click_on name="btn_call_c" />
+		<wait ms="100" />
+		<subject_compare subject="subject_c_message" value="Hello from C #1" />
+		<screenshot_compare path="c_integration.png" />
+	</steps>
+</test>

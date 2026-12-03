@@ -38,12 +38,11 @@ static uint32_t tutorial_target = TUTORIAL_COMPILE_TARGET;
 
 #ifndef LV_EDITOR_PREVIEW
     static const char * translation_languages[] = {"en", "de", "zh", "ar", NULL};
-    static const char * translation_tags[] = {"greeting", "sentence", "weather", "only_in_english", NULL};
+    static const char * translation_tags[] = {"greeting", "sentence", "weather", NULL};
     static const char * translation_texts[] = {
         "Hello!", "Hallo!", "你好！", "مرحبا!", /* greeting */
         "This text follows the selected language.", "Dieser Text folgt der gewählten Sprache.", "这段文字跟随所选语言。", "هذا النص يتبع اللغة المختارة.", /* sentence */
         "Sunny, 24 degrees", "Sonnig, 24 Grad", "晴天，24 度", "مشمس، 24 درجة", /* weather */
-        "Only English has this text.\nOther languages show its tag.", NULL, NULL, NULL, /* only_in_english */
     };
 #endif
 
@@ -461,11 +460,7 @@ void tutorial_init_gen(const char * asset_path)
     lv_xml_register_event_cb(NULL, "on_message_created", on_message_created);
 
     /* Register easing callbacks */
-#endif
 
-    /* Register all the global assets so that they won't be created again when globals.xml is parsed.
-     * While running in the editor skip this step to update the preview when the XML changes */
-#if defined(LV_USE_XML) && LV_USE_XML && !defined(LV_EDITOR_PREVIEW)
     /* Register images */
     lv_xml_register_image(NULL, "logo", logo);
     lv_xml_register_image(NULL, "icon_home", icon_home);

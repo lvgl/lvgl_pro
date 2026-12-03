@@ -83,11 +83,6 @@ lv_obj_t * page_language_create(lv_obj_t * parent, int32_t index)
         lv_obj_set_width(lv_label_2, lv_pct(100));
         lv_obj_add_style(lv_label_2, &style_body, 0);
 
-        lv_obj_t * lv_label_3 = lv_label_create(card_1);
-        lv_label_set_translation_tag(lv_label_3, "only_in_english");
-        lv_label_set_long_mode(lv_label_3, LV_LABEL_LONG_MODE_WRAP);
-        lv_obj_add_style(lv_label_3, &style_muted, 0);
-
         the_root = page_0;
     }
     #endif

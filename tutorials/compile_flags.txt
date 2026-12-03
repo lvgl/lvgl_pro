@@ -1,5 +1,0 @@
--xc
--I/home/kisvegabor/.config/lvgl-editor/resources/v9.6.0/libs/include
--I/home/kisvegabor/Desktop/lvgl_ui_projectddddddddd
--DLV_CONF_PATH="/home/kisvegabor/.config/lvgl-editor/resources/v9.6.0/libs/include/lvgl/config/lv_conf.h"
--DLV_USE_XML=1

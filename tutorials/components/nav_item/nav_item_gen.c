@@ -95,7 +95,7 @@ lv_obj_t * nav_item_create(lv_obj_t * parent, int32_t index, const void * icon, 
     inst->index_snapshot = index;
 
     #if TUTORIAL_CHECK_COMPILE_TARGET(TUTORIAL_TARGET_SQUARE)
-    if (tutorial_check_target(TUTORIAL_TARGET_SQUARE)) {
+    if (the_root == NULL && tutorial_check_target(TUTORIAL_TARGET_SQUARE)) {
         lv_obj_t * lv_button_0 = lv_button_create(parent);
         lv_obj_set_name_static(lv_button_0, "nav_item_#");
         lv_obj_set_width(lv_button_0, lv_pct(100));
@@ -114,9 +114,9 @@ lv_obj_t * nav_item_create(lv_obj_t * parent, int32_t index, const void * icon, 
 
         the_root = lv_button_0;
     }
-
-    #elif TUTORIAL_CHECK_COMPILE_TARGET(TUTORIAL_TARGET_ALL)
-    else if (tutorial_check_target(TUTORIAL_TARGET_ALL)) {
+    #endif
+    #if TUTORIAL_CHECK_COMPILE_TARGET(TUTORIAL_TARGET_ALL)
+    if (the_root == NULL && tutorial_check_target(TUTORIAL_TARGET_ALL)) {
         lv_obj_t * lv_button_0 = lv_button_create(parent);
         lv_obj_set_name_static(lv_button_0, "nav_item_#");
         lv_obj_set_width(lv_button_0, lv_pct(100));

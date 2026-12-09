@@ -595,7 +595,7 @@ To show another screen, edit the `lv_screen_load(...)` line in `sim/main.c`. Add
 
 ### Tests
 
-Tests are XML too: a `<test>` root, with the same `<consts>`, `<styles>` and `<view>` as a component, plus a `<steps>` block. Keep them in `tests/`. Tests run on the first target in `project.xml`; they cannot select another one.
+Tests are XML too: a `<test>` root, with the same `<consts>`, `<styles>` and `<view>` as a component, plus a `<steps>` block. Keep them in `tests/`, and name each file `test_<what_it_checks>.xml`, for example `test_slider_drag.xml`. Tests run on the first target in `project.xml`; they cannot select another one.
 
 A test's `<view>` is built exactly like a component's, so the usual test extends a real screen of the project and drives the actual UI:
 
@@ -648,7 +648,7 @@ The steps are `click_at` (`x`, `y`), `click_on` (`name` of a widget), `move_to` 
 ```bash
 lvglpro generate .
 lvglpro run-all-tests .
-lvglpro run-test . tests/my_test.xml
+lvglpro run-test . tests/test_slider_drag.xml
 ```
 
 ## AI Workflow
@@ -697,6 +697,7 @@ Naming:
 | Style | `style_` prefix, state last | `style_card`, `style_card_pressed` |
 | Subject | `subject_` prefix | `subject_brightness` |
 | Timeline | `timeline_` prefix | `timeline_load` |
+| Test file | `test_` prefix | `tests/test_slider_drag.xml` |
 | Constant | what it means, not what it is worth | `space_md`, `color_dark_panel`, `radius_default` |
 | Property, variant, slot | what it is, from the caller's side | `title`, `size`, `body` |
 

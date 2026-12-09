@@ -143,7 +143,8 @@ lvglpro screenshot . screens/<screen>.xml --target <target> --out /tmp/<target>_
 ```
 
 Screenshot every screen on every target. Look at each image: text that does not fit,
-clipped parts, icons with the wrong size. Compare the old target with "before".
+clipped parts, icons with the wrong size, and the list after the screenshot command in
+"With the CLI" in `AGENTS.md`. Compare the old target with "before".
 
 ### 8. Report
 

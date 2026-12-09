@@ -152,7 +152,8 @@ Build from small to large. For each file:
 2. `lvglpro validate . --errorlimit 25`
 3. For a screen: `lvglpro generate .` and `lvglpro compile .`, then
    `lvglpro screenshot . screens/<screen>.xml --out /tmp/<screen>.png --delay 300`.
-   Look at the image. Check sizes, alignment, and that nothing is clipped.
+   Look at the image. Check the sizes, and the list after the screenshot command in
+   "With the CLI" in `AGENTS.md`.
 
 In both orders, show the user the first screen before you build the others. A wrong style is cheaper to
 fix on one screen than on all of them.

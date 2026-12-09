@@ -50,7 +50,8 @@ lvglpro screenshot . screens/<screen>.xml --out figma_review/<screen>_lvgl.png -
 ```
 
 Screenshot every exported screen. Look at each image. Note what is clipped, missing, or
-in the wrong place.
+in the wrong place. Check the list after the screenshot command in "With the CLI" in
+`AGENTS.md`.
 
 ### 3. Compare with Figma (optional)
 

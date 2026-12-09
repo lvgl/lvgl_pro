@@ -53,6 +53,7 @@ Read `project.xml`, `globals.xml`, and all the XML files. Look for:
 | API | A `<prop>` with no `help`. An optional `<prop>` with no `default`: a prop with no `default` must be set on every instance, so do not add one to a prop that is required on purpose. A component with no `<previews>` |
 | Names | Names that do not follow the naming table in `AGENTS.md`. A `name="..."` that nothing uses |
 | Comments | Large blocks with no comment. Comments that repeat the line |
+| Overflow | A parent that can scroll and has a child with a `translate_*` animation: it shows a scrollbar while the animation plays, set `scrollable="false"`. A shadow, an outline, or a slider or arc knob in a parent that is only as large as its content: it is clipped, set `overflow_visible="true"` and an `ext_draw_size` on each parent up to one that is large enough. See "Common mistakes" in `AGENTS.md` |
 | Tests | Flows and components with no test in `tests/` |
 | Images | A PNG larger than the size it is shown at: scale it with `<convert>`. `argb8888` on an image with no transparency: `rgb565` is half the size. `rgb565` on an image with transparency: it makes every pixel opaque. Images that nothing uses |
 | Fonts | A `range` wider than the text needs: check the text in the XML and `translations.xml`. Sizes that are almost the same (15 and 16). `bpp` higher than needed. Fonts that nothing uses |

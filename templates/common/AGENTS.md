@@ -579,6 +579,21 @@ Every command needs the token. If it isn't set, say the XML is unverified rather
 
 `screenshot` runs the exported C, and builds it only when there is no build yet. So run `lvglpro generate .` and `lvglpro compile .` before `screenshot`. Otherwise it shows the previous build, without a warning. `screenshot` also takes `--target <name>` (default: the first target in `project.xml`) and `--language <code>`.
 
+After each screenshot, check:
+
+- No scrollbar is visible.
+- No shadow, outline, or slider or arc knob is cut off.
+- Items of different heights in a row are centered.
+- Nothing overlaps.
+
+If the screen has a load animation, take one more screenshot during it, with `--delay` at about half the timeline. An animation can move children out of their parents.
+
+A cut-off shadow or knob is easy to miss at 1:1. Scale the screenshot up 2x without smoothing, and look at that image (needs `pip install pillow`):
+
+```bash
+python3 -c "from PIL import Image; i = Image.open('/tmp/shot.png'); i.resize((i.width * 2, i.height * 2), Image.NEAREST).save('/tmp/shot_x2.png')"
+```
+
 `run-all-tests` and `run-test` compile the project themselves, but they build the exported C, so run `generate` after every XML change and before the tests.
 
 ### In the simulator
@@ -659,7 +674,7 @@ The loop, per change:
 2. **Write the XML.** Small steps, one file at a time.
 3. **`lvglpro validate .`** Fix every error, then re-run. The errors name the file, the line and the attribute.
 4. **`lvglpro generate .` and `lvglpro compile .`** A compile error also means that the next screenshot shows an old build.
-5. **`lvglpro screenshot . screens/<screen>.xml`, then look at the image.** Validation says the XML is legal, not that the UI is right. Check the sizes, the alignment, and that nothing is missing or clipped.
+5. **`lvglpro screenshot . screens/<screen>.xml`, then look at the image.** Validation says the XML is legal, not that the UI is right. Check the sizes, that nothing is missing, and the list in "With the CLI".
 6. **`lvglpro generate .`, then `lvglpro run-all-tests .`** if the project has tests, and add a test for what you changed.
 7. **Report what you could not check.** Without a token nothing was verified, so say so.
 
@@ -713,3 +728,5 @@ Naming:
 - Hard-coding `pad="8"` and `bg_color="0x1E232E"` when `{space_md}` and `{color_dark_panel}` already exist in `globals.xml`.
 - Creating a `<widget>` and C when a component with expressions would do the job.
 - Centering with flex and forgetting `style_flex_track_place="center"`, which centers the tracks themselves.
+- Animating `translate_x` or `translate_y` inside a parent that can scroll. The moved child makes the parent's content larger, so a scrollbar shows during the animation. Set `scrollable="false"` on the parent.
+- A shadow, an outline, or a slider or arc knob inside a parent that is only as large as its content. The parent clips it. Set `overflow_visible="true"` and an `ext_draw_size` as large as the part that sticks out (for example `ext_draw_size="32"` for a large shadow) on the parent. The grandparent can still clip it, so check each parent up the tree and set both there too, until one is large enough to hold the part.

@@ -93,7 +93,8 @@ gauge, write a widget. See "Writing a widget" in `AGENTS.md`.
 Measure both images with `layout.py` and move each item by the difference. Then run
 `compare.py` and look at its output image. See "Check and correct" in
 [recipes.md](recipes.md). List the differences: size, position, spacing, color, font
-size, missing parts. Fix them and screenshot again.
+size, missing parts. Check the list after the screenshot command in "With the CLI" in
+`AGENTS.md`. Fix them and screenshot again.
 
 Stop after 3 rounds and show the remaining differences to the user. Ask whether to
 continue. Small differences in fonts and anti-aliasing are normal.

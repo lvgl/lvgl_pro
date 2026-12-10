@@ -9,9 +9,12 @@ lved run-test . tests/test_slider_drag.xml  # just one
 lved run-all-tests . --slowdown 5           # slow it down to watch it
 ```
 
-Any file named `test*.xml` anywhere in the project is picked up by
-`run-all-tests`, so the folder name doesn't matter — the **filename prefix**
-does. `test_theme_toggle.xml` is found; `theme_toggle_test.xml` is not.
+`run-all-tests` runs the same tests the Editor's Tests panel lists: every
+`<test>` document in this `tests/` folder (subfolders included) or in a `tests/`
+folder inside `screens/`, `components/` or `widgets/`, plus a `test.xml` at the
+project root. The **folder** matters, not the file name —
+`test_theme_toggle.xml` and `theme_toggle_test.xml` are both found. Tests in
+projects included via `<folders>` aren't run; run them from their own project.
 
 ## Structure
 

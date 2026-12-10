@@ -253,12 +253,12 @@ The CLI is a self-contained Node script, `lved-cli.js`. It is not part of a UI p
 
 1. Grab the archive for your platform from the [LVGL Pro releases page](https://github.com/lvgl/lvgl_pro/releases), named `LVGL_Pro_CLI-<version>-<platform>.zip`.
 2. Unzip it anywhere and run it with Node 18 or newer (CI uses 22).
-3. Set `LVGL_CLI_TOKEN` to a Product or Platform license token, or pass `--token`. Prefer the environment variable so the token stays out of shell history and logs, and never commit it.
+3. Set `LVGLPRO_CLI_TOKEN` to a Product or Platform license token, or pass `--token`. Prefer the environment variable so the token stays out of shell history and logs, and never commit it.
 
 ```bash
 curl -L https://github.com/lvgl/lvgl_pro/releases/latest/download/LVGL_Pro_CLI-linux.zip -o cli.zip
 unzip cli.zip -d lvgl-cli
-export LVGL_CLI_TOKEN="..."
+export LVGLPRO_CLI_TOKEN="..."
 node lvgl-cli/lved-cli.js --help
 ```
 

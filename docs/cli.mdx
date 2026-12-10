@@ -45,12 +45,12 @@ node lved-cli.js --help
 
 The CLI requires a Product or Platform license token. Provide it in one of two ways:
 
-- **Environment variable (recommended):** set `LVGL_CLI_TOKEN` and the CLI picks it up automatically. This is the best fit for CI, where you'd store the token as an encrypted secret.
+- **Environment variable (recommended):** set `LVGLPRO_CLI_TOKEN` and the CLI picks it up automatically. This is the best fit for CI, where you'd store the token as an encrypted secret.
 - **Command-line flag:** pass `--token <your-token>` on any command.
 
 ```bash
 # Picked up automatically from the environment
-export LVGL_CLI_TOKEN="your-token"
+export LVGLPRO_CLI_TOKEN="your-token"
 node lved-cli.js generate path/to/project
 
 # Or pass it explicitly
@@ -58,7 +58,7 @@ node lved-cli.js generate path/to/project --token "your-token"
 ```
 
 <Callout type="warn">
-Treat the token like a password. Prefer `LVGL_CLI_TOKEN` over `--token` so it doesn't leak into shell history or CI logs, and never commit it to your repository.
+Treat the token like a password. Prefer `LVGLPRO_CLI_TOKEN` over `--token` so it doesn't leak into shell history or CI logs, and never commit it to your repository.
 </Callout>
 
 ## Quick start
@@ -183,7 +183,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Store your Pro license token as an encrypted repository secret
-      LVGL_CLI_TOKEN: ${{ secrets.LVGL_CLI_TOKEN }}
+      LVGLPRO_CLI_TOKEN: ${{ secrets.LVGLPRO_CLI_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 

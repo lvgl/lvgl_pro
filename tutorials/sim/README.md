@@ -1,9 +1,15 @@
 # Built-in Simulator
 
-A small desktop app that compiles and runs your UI on your computer — no hardware
-needed. It uses the **exact same C code** that runs on the device, so what you see
-here is what you get on the target. The window is shown via **SDL2** on Linux/macOS
-and the built-in **Win32** driver on Windows.
+A small desktop app that compiles and runs your UI on your computer. As it can be compiled
+directly in the editor and shown in a window, no embedded hardware is needed at all.
+
+It uses the **exact same C code** that runs on the device, so the UI in the simulator behaves
+the same way. The window is shown via **SDL2** on Linux/macOS and the built-in **Win32** driver on Windows.
+
+The project can not only be compiled but also debugged in a VSCode-like debugger.
+
+The simulator can be used to test only the behavior of the UI and the related code.
+The performance and the hardware-dependent parts cannot be simulated this way.
 
 ## What's in this folder
 
@@ -11,15 +17,6 @@ and the built-in **Win32** driver on Windows.
 - `hal.c` / `hal.h` — display and input backend (SDL2 or Win32)
 - `lv_conf_sdl.defaults` / `lv_conf_windows.defaults` — per-platform LVGL config overrides
 - `CMakeLists.txt` — fetches LVGL, generates `lv_conf.h`, and links the exported `lib-ui`
-
-## How it works
-
-When configured, the simulator automatically:
-
-1. Fetches LVGL via CMake `FetchContent` (version taken from `project.xml`)
-2. Generates `lv_conf.h` from the platform-specific `lv_conf_*.defaults`
-3. Builds your exported UI as the `lib-ui` library
-4. Reads the project name and display size from `project.xml` and passes them to `main.c`
 
 ## Running it
 
@@ -53,3 +50,13 @@ brew install cmake llvm python sdl2
 
 - Edit `main.c` to choose which screen to load. It is preserved across exports.
 - Change LVGL settings in the platform-specific `lv_conf_*.defaults` file, then rebuild.
+
+## How it works
+
+When configured, the simulator automatically:
+
+1. Fetches LVGL via CMake `FetchContent` (using LVGL v9.5.0 by default, can be modified in `CMakeLists.txt`)
+2. Generates `lv_conf.h` from the platform-specific `lv_conf_*.defaults`
+3. Builds your exported UI as the `lib-ui` library
+4. Reads the project name and display size from `project.xml` and passes them to `main.c`
+

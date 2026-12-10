@@ -1,0 +1,35 @@
+<component>
+    <api>
+        <prop name="index" type="int" default="-1" help="Set by content_area"/>
+    </api>
+
+    <view extends="page" index="{index}" title="C integration"
+          subtitle="XML calls your C functions with event_cb, and C talks back by writing subjects. A custom widget is XML for the API and C for the behavior.">
+        <!-- A click calls on_call_c_clicked. on_message_created sets the label text when it is created -->
+        <card title="Callbacks on click and on create">
+            <lv_obj width="100%" height="content" flex_flow="row" style_bg_opa="0" style_border_width="0"
+                    style_pad_all="0" style_pad_column="{space_md}" style_flex_cross_place="center"
+                    overflow_visible="true" ext_draw_size="8">
+                <lv_button name="btn_call_c">
+                    <style name="style_button"/>
+                    <style name="style_button_pressed" selector="pressed"/>
+                    <event_cb callback="on_call_c_clicked"/>
+                    <lv_label text="Call C"/>
+                </lv_button>
+                <lv_label flex_grow="1" text="{subject_c_message}">
+                    <style name="style_body"/>
+                    <event_cb callback="on_message_created" trigger="{true}"/>
+                </lv_label>
+            </lv_obj>
+        </card>
+
+        <!-- The custom widget draws the history of subject_volume -->
+        <card title="Custom widget: a sparkline of subject_volume">
+            <sparkline bind_value="subject_volume" period="100" height="90"/>
+            <lv_slider width="100%" bind_value="subject_volume" style_margin_top="8">
+                <style name="style_accent" selector="indicator"/>
+                <style name="style_accent" selector="knob"/>
+            </lv_slider>
+        </card>
+    </view>
+</component>

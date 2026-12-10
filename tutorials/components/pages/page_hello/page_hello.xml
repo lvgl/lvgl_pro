@@ -1,0 +1,44 @@
+<component>
+    <api>
+        <prop name="index" type="int" default="-1" help="Set by content_area"/>
+    </api>
+
+    <!-- A dark box with a monospace font for the code -->
+    <styles>
+        <style name="style_code" bg_color="{color_sidebar}" bg_opa="100%" radius="{radius_md}" pad_all="12"
+               text_font="font_code" text_color="0xC7D2FE" text_line_space="4"/>
+    </styles>
+
+    <view extends="page" index="{index}" title="Hello world"
+          subtitle="The UI is written in standard XML. If you know HTML, you already know the basics.">
+        <!-- The XML as text on the left, the real button on the right -->
+        <card title="The XML and what it creates">
+            <lv_obj width="100%" height="content" flex_flow="row" style_bg_opa="0" style_border_width="0"
+                    style_pad_all="0" style_pad_column="{space_md}" style_flex_cross_place="center"
+                    overflow_visible="true" ext_draw_size="8">
+                <lv_label flex_grow="1"
+                          text="&lt;lv_button&gt;&#10;  &lt;lv_label text=&quot;Hello!&quot;/&gt;&#10;&lt;/lv_button&gt;">
+                    <style name="style_code"/>
+                </lv_label>
+                <lv_button name="btn_hello">
+                    <style name="style_button"/>
+                    <style name="style_button_pressed" selector="pressed"/>
+                    <lv_label text="Hello!"/>
+                </lv_button>
+            </lv_obj>
+        </card>
+
+        <!-- Three short reasons -->
+        <card title="Why XML">
+            <lv_label width="100%" long_mode="wrap" text="Tags, attributes and nesting, just like in HTML.">
+                <style name="style_body"/>
+            </lv_label>
+            <lv_label width="100%" long_mode="wrap" text="Easy to read, easy to learn, and easy for AI to write.">
+                <style name="style_body"/>
+            </lv_label>
+            <lv_label width="100%" long_mode="wrap" text="Exported to plain C, or loaded by LVGL at runtime.">
+                <style name="style_body"/>
+            </lv_label>
+        </card>
+    </view>
+</component>

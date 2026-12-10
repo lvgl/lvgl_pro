@@ -41,6 +41,17 @@ LV_TINY_TTF_FILE_SUPPORT 1
 
 # Widgets used by the examples that are off by default in lv_conf_template.h.
 LV_USE_QRCODE           1
+LV_USE_GIF              1
+
+# Vector graphics, drawn by the ThorVG copy bundled with LVGL. Each option here
+# is required by the one below it, so all four have to be on together.
+LV_USE_FLOAT            1
+LV_USE_MATRIX           1
+LV_USE_VECTOR_GRAPHIC   1
+LV_USE_THORVG           1
+
+# ThorVG needs at least 32 KB on the draw thread that LV_USE_OS creates.
+LV_DRAW_THREAD_STACK_SIZE (32 * 1024)
 
 # A handful of built-in fonts.
 LV_FONT_MONTSERRAT_14   1

@@ -4,9 +4,9 @@ Headless UI tests written in XML. Full reference:
 <https://lvgl.io/docs/pro/syntax/testing>.
 
 ```bash
-lved run-all-tests .                        # every test in the project
-lved run-test . tests/test_slider_drag.xml  # just one
-lved run-all-tests . --slowdown 5           # slow it down to watch it
+lvglpro run-all-tests .                        # every test in the project
+lvglpro run-test . tests/test_slider_drag.xml  # just one
+lvglpro run-all-tests . --slowdown 5           # slow it down to watch it
 ```
 
 `run-all-tests` runs the same tests the Editor's Tests panel lists: every
@@ -21,7 +21,7 @@ projects included via `<folders>` aren't run; run them from their own project.
 A test file is a component with a `<steps>` block appended:
 
 ```xml
-<test width="480" height="320">
+<test>
   <view ... />      <!-- same syntax as a <component> view -->
   <steps> ... </steps>
 </test>
@@ -71,6 +71,6 @@ working regression coverage, and rely on `subject_compare` for assertions that
 must hold. Also note that `path` is flattened to its basename (a `path="imgs/a.png"`
 becomes `a.png` beside the test file), so subfolders don't work.
 
-**`<test width=… height=…>` doesn't resize the canvas here.** Both tests render
-at the `project.xml` display size (480×320) regardless, which is why the
+**A test has no size of its own.** `<test>` takes no attributes, so both tests
+render at the `project.xml` display size (480×320), which is why the
 coordinates in `test_slider_drag.xml` assume that size.

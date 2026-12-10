@@ -1,69 +1,387 @@
-<!-- Project-wide definitions: shared constants, styles, subjects, images and fonts.
-     Anything defined here can be referenced from any screen or component. -->
 <globals>
-	<api>
-		<!-- Add <enumdefs> here -->
-	</api>
-
+	<!-- Colors and sizes used everywhere -->
 	<consts>
-		<!-- Add <px>, <int>, <color> etc here -->
-		<int name="unit_small" value="6" />
-		<int name="unit_medium" value="12" />
-		<int name="unit_large" value="24" />
-		<color name="dark_blue" value="0x035391" />
-		<color name="yellow" value="0xda9d19" />
+		<color name="color_bg" value="0xF4F5F9" />
+		<color name="color_surface" value="0xFFFFFF" />
+		<color name="color_border" value="0xE4E6EE" />
+		<color name="color_text" value="0x1E2130" />
+		<color name="color_text_muted" value="0x6B7085" />
+		<color name="color_accent" value="0x6366F1" />
+		<color name="color_accent_soft" value="0xE0E7FF" />
+		<color name="color_sidebar" value="0x161827" />
+		<color name="color_sidebar_text" value="0x9AA0B4" />
+		<color name="color_alert" value="0xcf9402" />
+		<color name="color_alert_soft" value="0xfff5df" />
+		<color name="color_ok" value="0x10B981" />
+		<color name="color_ok_soft" value="0xD1FAE5" />
+
+		<int name="space_sm" value="8" />
+		<int name="space_md" value="16" />
+		<int name="space_lg" value="24" />
+		<int name="radius_md" value="10" />
+		<int name="radius_lg" value="16" />
 	</consts>
+
+	<!-- A narrow sidebar and less padding on the square display -->
+	<consts if_target="square">
+		<int name="sidebar_width" value="72" />
+		<int name="page_pad" value="16" />
+	</consts>
+
+	<!-- The same constants for every other target -->
+	<consts>
+		<int name="sidebar_width" value="200" />
+		<int name="page_pad" value="24" />
+	</consts>
+
+	<!-- The state of the app. XML and C both read and write these -->
 	<subjects>
-		<!-- Add <int>, <string>, or <float> subjects here -->
-		<int name="subject_dark_mode" value="0" />
-		<int name="subject_max_current" value="0" />
-		<int name="subject_timeout" value="0" />
-		<int name="subject_volume" value="0" />
-		<int name="subject_segment" value="0" />
+		<int name="subject_page" value="0" min_value="0" max_value="7" />
+		<int name="subject_language" value="0" help="0: en, 1: de, 2: hu" />
+		<int name="subject_volume" value="40" min_value="0" max_value="100" />
+		<int name="subject_alert" value="0" min_value="0" max_value="1" />
+		<string name="subject_c_message" value="Not called yet" />
 	</subjects>
 
-	<images memory="int_flash">
-		<!-- Add <file> or <data> tags here -->
-
-		<data src_path="images/orange-flower.png" name="flower_data" color_format="argb8888" />
-		<file src_path="images/orange-flower.png" name="flower_file" />
-	</images>
-
-	<fonts memory="int_flash">
-		<!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
-
-		<!-- <bin as_file="false"> means convert the font to C array -->
+	<!-- Smaller fonts for the square display, in its internal flash -->
+	<fonts if_target="square" memory="int_flash">
 		<bin
-			name="montserrat_14_c_array"
+			name="font_code"
+			src_path="fonts/DejaVuSansMono-ascii.ttf"
+			size="12"
+			bpp="4"
+			range="0x20-0x7E"
 			as_file="false"
-			bpp="2"
-			src_path="fonts/Montserrat_Medium.ttf"
+		/>
+		<bin
+			name="font_small"
+			src_path="fonts/Geist-Regular.ttf"
+			size="12"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			as_file="false"
+		/>
+		<bin
+			name="font_body"
+			src_path="fonts/Geist-Regular.ttf"
 			size="14"
-			range="0x20-0x7f"
-			symbols="°äü"
-		/>
-
-		<!-- <bin as_file="true"> means to create bin file they can be loaded at runtime-->
-		<bin
-			name="montserrat_16_bin_file"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			lv_fallback="font_body_ar_data"
 			as_file="false"
-			bpp="2"
-			src_path="fonts/Montserrat_Medium.ttf"
-			size="16"
-			range="0x20-0x7f"
-			symbols="°"
 		/>
-		<!-- <tiny_ttf as_file="false" means convert the TTF files raw data to a C array and load it runtime with TinyTTF.
-		     Characters will be rendered at runtime from the TTF file./> -->
-		<tiny_ttf name="montserrat_18_tiny_ttf_data" as_file="false" size="18" src_path="fonts/Montserrat_Medium.ttf" />
-
-		<!-- <tiny_ttf as_file="true" means load the TTF files at runtime with TinyTTF.
-		     Characters will be rendered at runtime from the TTF file./> -->
-		<tiny_ttf name="montserrat_20_tiny_ttf_file" as_file="true" size="20" src_path="fonts/Montserrat_Medium.ttf" />
+		<bin
+			name="font_title"
+			src_path="fonts/Geist-SemiBold.ttf"
+			size="22"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			lv_fallback="font_title_ar_data"
+			as_file="false"
+		/>
+		<bin
+			name="font_big"
+			src_path="fonts/Geist-SemiBold.ttf"
+			size="36"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			as_file="false"
+		/>
 	</fonts>
 
-	<styles>
-		<!-- Add <style> tags here -->
-	</styles>
+	<!-- Larger fonts for the landscape display, in external flash -->
+	<fonts if_target="landscape" memory="ext_flash">
+		<bin
+			name="font_code"
+			src_path="fonts/DejaVuSansMono-ascii.ttf"
+			size="14"
+			bpp="4"
+			range="0x20-0x7E"
+			as_file="false"
+		/>
+		<bin
+			name="font_small"
+			src_path="fonts/Geist-Regular.ttf"
+			size="13"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			as_file="false"
+		/>
+		<bin
+			name="font_body"
+			src_path="fonts/Geist-Regular.ttf"
+			size="16"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			lv_fallback="font_body_ar_data"
+			as_file="false"
+		/>
+		<bin
+			name="font_title"
+			src_path="fonts/Geist-SemiBold.ttf"
+			size="26"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			lv_fallback="font_title_ar_data"
+			as_file="false"
+		/>
+		<bin
+			name="font_big"
+			src_path="fonts/Geist-SemiBold.ttf"
+			size="44"
+			bpp="4"
+			range="0x20-0x7F"
+			symbols="äöüßÄÖÜ"
+			as_file="false"
+		/>
+	</fonts>
 
+	<!-- Fallbacks of font_body and font_title for the Arabic and Chinese texts. The TTFs are subsets with only these glyphs -->
+	<fonts>
+		<bin
+			name="font_body_ar"
+			src_path="fonts/NotoSansArabic-subset.ttf"
+			size="16"
+			bpp="4"
+			range="0x600-0x6FF,0xFE70-0xFEFF"
+			lv_fallback="font_body_zh_data"
+			as_file="false"
+		/>
+		<bin
+			name="font_title_ar"
+			src_path="fonts/NotoSansArabic-subset.ttf"
+			size="26"
+			bpp="4"
+			range="0x600-0x6FF,0xFE70-0xFEFF"
+			lv_fallback="font_title_zh_data"
+			as_file="false"
+		/>
+		<bin
+			name="font_body_zh"
+			src_path="fonts/DroidSansFallback-subset.ttf"
+			size="16"
+			bpp="4"
+			range="0x20"
+			symbols="。中你天好字度所文晴段言语跟这选随！，"
+			as_file="false"
+		/>
+		<bin
+			name="font_title_zh"
+			src_path="fonts/DroidSansFallback-subset.ttf"
+			size="26"
+			bpp="4"
+			range="0x20"
+			symbols="。中你天好字度所文晴段言语跟这选随！，"
+			as_file="false"
+		/>
+	</fonts>
+
+	<!-- The full LVGL logo on the wide landscape sidebar -->
+	<images if_target="landscape">
+		<data
+			name="logo"
+			src_path="images/logo/lvgl_logo.png"
+			color_format="argb8888"
+		/>
+	</images>
+
+	<!-- Only the square mark on the narrow sidebar of every other target -->
+	<images>
+		<convert
+			src="images/logo/lvgl_logo.svg"
+			dest="images/logo/lvgl_logo.png"
+			width="130"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/logo/lvgl_mark.svg"
+			dest="images/logo/lvgl_mark.png"
+			width="40"
+			color_format="argb8888"
+		/>
+		<data
+			name="logo"
+			src_path="images/logo/lvgl_mark.png"
+			color_format="argb8888"
+		/>
+	</images>
+
+	<!-- Icons: the SVGs are converted to 22 px PNGs first -->
+	<images>
+		<convert
+			src="images/icons/svg/home.svg"
+			dest="images/icons/home.png"
+			width="22"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/volume.svg"
+			dest="images/icons/volume.png"
+			width="22"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/star.svg"
+			dest="images/icons/star.png"
+			width="22"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/play.svg"
+			dest="images/icons/play.png"
+			width="22"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/layout.svg"
+			dest="images/icons/layout.png"
+			width="22"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/globe.svg"
+			dest="images/icons/globe.png"
+			width="22"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/code.svg"
+			dest="images/icons/code.png"
+			width="22"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/settings.svg"
+			dest="images/icons/settings.png"
+			width="22"
+			color_format="argb8888"
+		/>
+
+		<!-- Compiled as A8 (alpha only) images, so a style can recolor them -->
+		<data
+			name="icon_home"
+			src_path="images/icons/home.png"
+			color_format="a8"
+		/>
+		<data
+			name="icon_volume"
+			src_path="images/icons/volume.png"
+			color_format="a8"
+		/>
+		<data
+			name="icon_star"
+			src_path="images/icons/star.png"
+			color_format="a8"
+		/>
+		<data
+			name="icon_play"
+			src_path="images/icons/play.png"
+			color_format="a8"
+		/>
+		<data
+			name="icon_layout"
+			src_path="images/icons/layout.png"
+			color_format="a8"
+		/>
+		<data
+			name="icon_globe"
+			src_path="images/icons/globe.png"
+			color_format="a8"
+		/>
+		<data
+			name="icon_code"
+			src_path="images/icons/code.png"
+			color_format="a8"
+		/>
+		<data
+			name="icon_settings"
+			src_path="images/icons/settings.png"
+			color_format="a8"
+		/>
+	</images>
+
+	<!-- Shared styles -->
+	<styles>
+		<style
+			name="style_card"
+			bg_color="{color_surface}"
+			bg_opa="100%"
+			radius="{radius_lg}"
+			border_width="1"
+			border_color="{color_border}"
+			pad_all="{space_md}"
+			pad_row="{space_sm}"
+			pad_column="{space_md}"
+			shadow_width="0"
+		/>
+		<style
+			name="style_title"
+			text_font="font_title"
+			text_color="{color_text}"
+		/>
+		<style
+			name="style_body"
+			text_font="font_body"
+			text_color="{color_text}"
+			text_line_space="3"
+		/>
+		<style
+			name="style_muted"
+			text_font="font_small"
+			text_color="{color_text_muted}"
+		/>
+		<style
+			name="style_subtitle"
+			text_font="font_body"
+			text_color="{color_text_muted}"
+			text_line_space="2"
+		/>
+		<style
+			name="style_big"
+			text_font="font_big"
+			text_color="{color_text}"
+		/>
+		<style
+			name="style_button"
+			bg_color="{color_accent}"
+			bg_opa="100%"
+			radius="{radius_md}"
+			shadow_width="0"
+			text_font="font_body"
+			text_color="0xffffff"
+			pad_hor="{space_md}"
+			pad_ver="10"
+		/>
+		<style name="style_button_pressed" bg_color="0x4338CA" />
+		<!-- Outlined button. Add style_outline_checked for a toggle that fills when checked. No transition: a fade would hide the text for a moment -->
+		<style
+			name="style_outline"
+			bg_opa="0"
+			border_width="2"
+			border_color="{color_accent}"
+			text_color="{color_accent}"
+		>
+			<transition props="bg_opa bg_color text_color" duration="0" />
+		</style>
+		<style
+			name="style_outline_checked"
+			bg_color="{color_accent}"
+			bg_opa="100%"
+			text_color="0xffffff"
+		>
+			<transition props="bg_opa bg_color text_color" duration="0" />
+		</style>
+		<style
+			name="style_accent"
+			bg_color="{color_accent}"
+			arc_color="{color_accent}"
+		/>
+	</styles>
 </globals>

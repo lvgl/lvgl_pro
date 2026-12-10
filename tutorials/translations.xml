@@ -1,13 +1,24 @@
-<!-- Translations for each language. Reference a tag with translation_tag="..." on a widget.
-     See screens/translations for a usage example. -->
-<translations languages="en de">
-	<translation tag="dog" char_count="40" en="This is a dog" de="Das ist ein Hund" />
-	<translation tag="cat" char_count="40" en="A curious little cat" de="Eine neugierige kleine Katze" />
-	<translation tag="house" char_count="40" en="The house is cozy and warm" de="Das Haus ist gemütlich und warm" />
+<translations languages="en de zh ar">
+	<!-- One <translation> per string. Labels pick one with translation_tag -->
 	<translation
-		char_count="60"
-		tag="person"
-		en="A kind person with a bright smile"
-		de="Eine freundliche Person mit einem strahlenden Lächeln"
+		tag="greeting"
+		en="Hello!"
+		de="Hallo!"
+		zh="你好！"
+		ar="مرحبا!"
+	/>
+	<translation
+		tag="sentence"
+		en="This text follows the selected language."
+		de="Dieser Text folgt der gewählten Sprache."
+		zh="这段文字跟随所选语言。"
+		ar="هذا النص يتبع اللغة المختارة."
+	/>
+	<translation
+		tag="weather"
+		en="Sunny, 24 degrees"
+		de="Sonnig, 24 Grad"
+		zh="晴天，24 度"
+		ar="مشمس، 24 درجة"
 	/>
 </translations>

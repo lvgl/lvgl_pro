@@ -145,7 +145,10 @@ panel also gets `radius~N` and, if it has one, `shadow or soft edge: l t r b`.
    it at the size it is shown. A one-color icon: `color_format="a8"`, then set the
    color with `style_image_recolor` and `style_image_recolor_opa="100%"`. `a8` uses 1
    byte per pixel, `argb8888` uses 4.
-3. No match (a logo, a custom icon): cut it out of the image and remove the background:
+3. No match, but a simple shape that is easy to compute (tick marks, a ring, a star, a
+   wave, a pattern): write the SVG yourself in `images/`, and convert it to PNG with
+   `<convert>` as in step 2. It stays sharp at any size.
+4. No match (a logo, a custom icon): cut it out of the image and remove the background:
 
    ```bash
    python3 $T/crop.py /tmp/img/ref.png X,Y,W,H images/logo.png --alpha auto

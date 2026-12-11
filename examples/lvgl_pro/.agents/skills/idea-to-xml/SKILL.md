@@ -92,6 +92,7 @@ spec.
 | Icon fonts | [Font Awesome](https://fontawesome.com) (free set), as in `templates/basic` |
 | Icons (SVG) | [Lucide](https://lucide.dev), [Feather](https://feathericons.com), [Heroicons](https://heroicons.com), [Material Symbols](https://fonts.google.com/icons). Convert with `<convert ... color_format="argb8888"/>`. Many use `currentColor`, which renders as nothing: replace it with a real color before the conversion, see [Images](https://lvgl.io/docs/pro/syntax/images) |
 | Photos | [Unsplash](https://unsplash.com), [Pexels](https://www.pexels.com). Scale them down with `<convert ... width="..." color_format="rgb565"/>` to the size they are shown at |
+| Simple shapes | Write the SVG yourself when the shape is easy to compute: tick marks, a ring, a star, a wave, a pattern. Save it in `images/` and convert it to PNG with `<convert>`. It needs no license |
 | LVGL UIs | `examples/`, `tutorials/`, and `templates/basic/` in [lvgl/lvgl_pro](https://github.com/lvgl/lvgl_pro). The `widgets` and `music` demos in [lvgl/lvgl](https://github.com/lvgl/lvgl/tree/master/demos) |
 | Inspiration | [Dribbble](https://dribbble.com), [Behance](https://www.behance.net), [Figma Community](https://www.figma.com/community), [Mobbin](https://mobbin.com). Search for the product type, for example "thermostat UI" or "smartwatch dashboard" |
 

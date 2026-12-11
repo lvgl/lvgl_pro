@@ -31,7 +31,9 @@ Ask in one message:
 - The input: touch, buttons, or an encoder.
 - The fonts and icons. Ask for the TTF and the icon files (SVG or PNG), and the
   original photos and logos. Without them, find the closest free font and icon set
-  with the scripts in [recipes.md](recipes.md), and say which ones you picked.
+  with the scripts in [recipes.md](recipes.md), and say which ones you picked. For a
+  simple shape that is easy to compute, you can write the SVG yourself and convert it
+  to PNG with `<convert>`.
 
 ### 2. List what the image contains
 

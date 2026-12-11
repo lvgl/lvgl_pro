@@ -30,7 +30,7 @@ add your own screens and components, and watch the result live in the built-in s
 
 ## Testing
 
-Tests are XML files named `test*.xml`. Run them headlessly — no Editor needed,
+Tests are `<test>` XML files in a `tests/` folder (see `tests/README.md`). Run them headlessly — no Editor needed,
 which is what makes them useful in CI and for AI agents:
 
 ```bash

@@ -114,8 +114,9 @@ Facts to state about the tests:
   reference PNGs, or CI creates new ones on every run and checks nothing. A failed
   compare saves the screen next to the reference, with an `_err` suffix.
 - The tests run on the first target in `project.xml` only.
-- The CLI uses its own emscripten copy in `~/.config/lvgl-editor/emsdk`, and clones it
-  when it is missing. So CI needs no emsdk step.
+- Compiling needs emsdk 4.0.6, and the CLI does not install it. It uses the emsdk on
+  `PATH` or in `EMSDK`, or the copy the Editor installed. So CI needs an emsdk step,
+  for example `mymindstorm/setup-emsdk@v14` with `version: 4.0.6`.
 - In CI, store the token as an encrypted secret, for example a GitHub Actions secret
   named `LVGLPRO_CLI_TOKEN`. Never commit it, and do not pass it with `--token`, which
   can show it in the logs.

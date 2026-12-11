@@ -46,6 +46,8 @@ This puts `lvglpro` on your `PATH`.
 lvglpro --help
 ```
 
+3. **Install emsdk 4.0.6** if you use `compile`, or a command that compiles (`run-test`, `run-all-tests`, `screenshot`). The CLI does not install emsdk. Follow the [emsdk install guide](https://emscripten.org/docs/getting_started/downloads.html) with version `4.0.6`, then put it on your `PATH` or set `EMSDK` to its folder. If the Editor has already installed emsdk on the machine, the CLI uses that copy.
+
 The package carries its own `lvgl-resources.zip`. On the first run the CLI extracts it into a local cache, so later runs start faster:
 
 | Platform | Cache |
@@ -211,6 +213,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+
+      - name: Setup emsdk
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.6
 
       - name: Install CLI
         run: npm install --global @lvgl/lvglpro

@@ -105,6 +105,8 @@ An AI agent writing C is working blind. It produces code, then stops and waits f
 
 In LVGL Pro the loop closes. The agent writes XML, validates it with the CLI, renders a screenshot, and compares the result against what was actually asked for. An LVGL-aware MCP server gives it grounded access to the documentation instead of half-remembered APIs. Besides, [`lvgl_widgets_xml`](lvgl_widgets_xml) lists every built-in widget with all of its properties, styles, and enums, so it stops inventing attributes.
 
+Every new project comes ready for coding agents. Its `AGENTS.md` teaches the XML syntax and the workflow, and its skills guide larger tasks: converting an LVGL C app, finishing a Figma export, building a UI from an image or an idea, cleaning up XML, adding a display size, and writing the README.
+
 <!-- TODO: short clip of an agent writing XML, screenshotting the result, and correcting itself. -->
 
 ### Tests and builds that run themselves
@@ -123,7 +125,7 @@ The same holds across hardware. A single project can carry several targets for d
 
 Licensing is per product, not per seat and not per device. A Product license covers the whole team for at least five years, so the yearly cost is less than a single developer's monthly salary.
 
-* **Community:** Free, unlimited seats, for makers, personal use, and open-source projects.
+* **Community:** Free, unlimited seats, for makers, personal use, and open-source projects. The CLI is included: sign in with `lvglpro login`, with a daily command quota.
 * **Evaluation:** Free access for testing LVGL Pro with your own designs, code, and development workflow.
 * **Growth:** Custom price for one product, up to 2 active seats. For small and growing companies.
 * **Product:** $20,000 for one product, up to 5 active seats, minimum 5 years. Covers the complete product development team.
@@ -133,7 +135,7 @@ See the current plans at [lvgl.io/pro/pricing](https://lvgl.io/pro/pricing).
 
 Whatever happens, you own the output. It is **plain LVGL C** that you can keep maintaining by hand, with no royalties and no per-device fees.
 
-It is also possible to load the XML files at runtime, without exporting C code and rebuilding the firmware. Contact us at [lvgl@lvgl.io](mailto:lvgl@lvgl.io) to learn more.
+It is also possible to load the XML files at runtime, without exporting C code and rebuilding the firmware. This works for components only: widgets are backed by C. Contact us at [lvgl@lvgl.io](mailto:lvgl@lvgl.io) to learn more.
 
 ## Why XML?
 
@@ -146,12 +148,12 @@ If you are already familiar with the C API of LVGL, XML will be familiar too, be
 ```xml
 <screen>
 	<view>
-		<column gap="#space_lg" pad="#space_lg">
+		<column gap="{space_lg}" pad="{space_lg}">
 			<lv_label text="Device Dashboard" style_text_font="font_h3" />
 
 			<row vertical_align="center" gap="12" pad="4">
 				<lv_slider width="240" bind_value="subject_brightness" />
-				<lv_label bind_text="subject_brightness" />
+				<lv_label text="{subject_brightness}" />
 			</row>
 
 			<lv_button>
@@ -163,7 +165,7 @@ If you are already familiar with the C API of LVGL, XML will be familiar too, be
 </screen>
 ```
 
-Here `<row>` and `<column>` are custom components, and `#space_lg` is a constant.
+Here `<row>` and `<column>` are custom components, `{space_lg}` is a constant, and `{subject_brightness}` keeps the label in sync with the slider.
 
 See the [XML syntax documentation](https://lvgl.io/docs/pro/syntax) for the full reference.
 
@@ -179,6 +181,12 @@ Open the [LVGL Pro Online Viewer](https://viewer.lvgl.io) and select an example 
 2. Launch the editor and select the free **Community** or **Evaluation** license.
 3. Click the Learn more button, open a screen, change a property, and see the preview update immediately.
 4. Explore the generated C code and run the project on your target.
+
+### Work with an AI agent
+
+1. Create a project in the Editor.
+2. Install the CLI with `npm install --global @lvgl/lvglpro` (Node 18 or newer), then sign in with `lvglpro login`.
+3. Open the project folder in your coding agent. It reads `AGENTS.md` from the project root on its own.
 
 ### Examples in the Docs
 

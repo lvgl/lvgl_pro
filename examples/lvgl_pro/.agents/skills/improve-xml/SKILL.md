@@ -6,7 +6,7 @@ description: Audit an existing LVGL Pro XML project and improve it on request - 
 # Improve XML
 
 Read `AGENTS.md` at the project root first, if it is not in your context. Follow its
-"Working with the user" rules.
+"Ground rules".
 
 The UI must look and work the same after the change, unless the user asks for a
 different result.

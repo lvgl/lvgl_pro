@@ -6,7 +6,7 @@ description: Finish and check the XML that the LVGL Pro Figma plugin (LVGL Flow)
 # Figma to XML
 
 Read `AGENTS.md` at the project root first, if it is not in your context. Follow its
-"Working with the user" rules.
+"Ground rules".
 
 The export itself is done by the user, in Figma and in the Editor. The plugin has no
 command line. This skill starts after the export. Docs:

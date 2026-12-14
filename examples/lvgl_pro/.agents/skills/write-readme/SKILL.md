@@ -6,7 +6,7 @@ description: Write or update the README.md of an LVGL Pro project for the firmwa
 # Write the README
 
 Read `AGENTS.md` at the project root first, if it is not in your context. Follow its
-"Working with the user" rules.
+"Ground rules".
 
 The reader is a firmware developer. They know C and LVGL, but they did not make this
 UI. After reading the README they must be able to build the UI, show it, and connect it
@@ -137,14 +137,14 @@ Ask in one message, with a proposed answer for each:
 The README has two parts.
 
 **Goal and spec.** `## Goal` and `## Spec` come first, after the title. The
-`idea-to-xml` and `image-to-xml` skills write them too, and the user approves them
-there, so they are the design intent, not a description of the XML.
+`idea-to-xml` and `image-to-xml` skills write them too. They are the design intent, not
+a description of the XML.
 
 - If they exist, keep them as they are. If the UI now does something that the spec
   does not say, do not change the spec: list the difference in the report.
 - If one is missing and the user's request describes it, write it from the request.
   The goal is two or three sentences: the product, the user, the main task. The spec
-  has the screens, the flow, the components, the subjects, and the open questions.
+  has the screens, the flow, the components, the subjects, and the assumptions.
 - If one is missing and the request does not describe it, add the heading and a
   comment under it:
 

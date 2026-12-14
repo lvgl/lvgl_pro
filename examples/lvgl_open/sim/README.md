@@ -1,22 +1,22 @@
 # Built-in Simulator
 
-A small desktop app that compiles and runs your UI on your computer. As it can be compiled
-directly in the editor and shown in a window, no embedded hardware is needed at all.
+A small desktop app that compiles and runs your UI on your computer. You can compile it in the
+Editor and see the UI in a window, so no embedded hardware is needed.
 
 It uses the **exact same C code** that runs on the device, so the UI in the simulator behaves
 the same way. The window is shown via **SDL2** on Linux/macOS and the built-in **Win32** driver on Windows.
 
-The project can not only be compiled but also debugged in a VSCode-like debugger.
+The project can not only be compiled but also debugged in VS Code.
 
 The simulator can be used to test only the behavior of the UI and the related code.
 The performance and the hardware-dependent parts cannot be simulated this way.
 
 ## What's in this folder
 
-- `main.c` — entry point; loads the UI exported from the project
-- `hal.c` / `hal.h` — display and input backend (SDL2 or Win32)
-- `lv_conf_sdl.defaults` / `lv_conf_windows.defaults` — per-platform LVGL config overrides
-- `CMakeLists.txt` — fetches LVGL, generates `lv_conf.h`, and links the exported `lib-ui`
+- `main.c`: the entry point. It loads the UI exported from the project.
+- `hal.c` / `hal.h`: the display and input backend (SDL2 or Win32).
+- `lv_conf_sdl.defaults` / `lv_conf_windows.defaults`: the LVGL config overrides for each platform.
+- `CMakeLists.txt`: fetches LVGL, generates `lv_conf.h`, and links the exported `lib-ui`.
 
 ## Running it
 
@@ -32,7 +32,7 @@ cmake --build build --target run
 
 ## Dependencies
 
-- **All platforms:** CMake (≥ 3.16), Python 3, a C and a C++ compiler, and a debugger
+- **All platforms:** CMake (≥ 3.16), Python 3 (to generate `lv_conf.h`), a C and a C++ compiler, and a debugger
 - **Linux / macOS additionally:** SDL2
 
 ```bash

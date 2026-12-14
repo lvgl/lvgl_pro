@@ -6,7 +6,7 @@ description: Add a new hardware target (another display size or memory layout) t
 # Add a target
 
 Read `AGENTS.md` at the project root first, if it is not in your context. Follow its
-"Working with the user" rules, and read its "Targets" section. Docs:
+"Ground rules", and read its "Targets" section. Docs:
 [Targets](https://lvgl.io/docs/pro/syntax/targets).
 
 ## The rules

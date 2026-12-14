@@ -6,7 +6,7 @@ description: Build LVGL Pro XML screens and components from an image of a UI (a 
 # Image to XML
 
 Read `AGENTS.md` at the project root first, if it is not in your context. Follow its
-"Working with the user" rules.
+"Ground rules".
 
 ## Steps
 

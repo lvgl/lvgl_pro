@@ -20,7 +20,7 @@ measures the temperature and drives the heater.
 - **Subjects:**
   - Written by the application: `subject_room_temp`, `subject_heating`.
   - Written by the UI: `subject_target_temp`.
-- **Open questions:** none.
+- **Assumptions:** none.
 
 <!-- write-readme:begin -->
 

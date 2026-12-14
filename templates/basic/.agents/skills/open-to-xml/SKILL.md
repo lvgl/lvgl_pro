@@ -6,7 +6,7 @@ description: Convert an existing LVGL C application (LVGL Open) into LVGL Pro XM
 # LVGL C app to XML
 
 Read `AGENTS.md` at the project root first, if it is not in your context. Follow its
-"Working with the user" rules.
+"Ground rules".
 
 The tool `lvgl_app2pro` does not parse C. It starts the app under GDB, stops it when the
 UI is up, and reads the live widget tree. Docs:

@@ -50,7 +50,7 @@ tests/            ← optional, XML tests
 sim/              ← the PC simulator, nothing in it ships in the firmware
 ```
 
-All `src_path` values are relative to the project root. One file per component, widget or screen, and the filename is its tag: `my_button.xml` is used as `<my_button/>`.
+All `src_path` values are relative to the project root. In `globals.xml`, put `<styles>` after `<fonts>` and `<images>`: `validate` rejects it before them. One file per component, widget or screen, and the filename is its tag: `my_button.xml` is used as `<my_button/>`.
 
 ## Example
 

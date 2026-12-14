@@ -9,11 +9,6 @@ The LVGL Pro CLI is a command line tool bringing the great power of the Editor t
 
 Because it's scriptable and headless, the CLI is the bridge between LVGL Pro and your automation: continuous integration, regression testing, and AI agents that write, validate, and visually verify UI on their own.
 
-<Callout type="warn">
-    The CLI is a **Professional feature** and is **not available with the Community and Evaluation licenses**. See
-    [pricing and plans](https://pro.lvgl.io/pricing) to unlock it.
-</Callout>
-
 ## Why use the CLI?
 
 <Cards>
@@ -30,6 +25,11 @@ Because it's scriptable and headless, the CLI is the bridge between LVGL Pro and
         guarantee deterministic output.
     </Card>
 </Cards>
+
+## License
+
+- **Community (free):** for non-commercial projects and for evaluation. You can run a limited number of commands per day. You only need to [sign in with your email](#sign-in-with-your-email).
+- **Paid LVGL Pro license:** for commercial use, with no daily limit. See [Licensing](./editor/license) for the plans.
 
 ## Installation
 
@@ -60,7 +60,39 @@ The package carries its own `lvgl-resources.zip`. On the first run the CLI extra
 
 ### Authentication
 
-The CLI requires a Product or Platform license token, which you can get from your [lvgl.io/pro](https://lvgl.io/pro) dashboard. Provide it in one of two ways:
+The CLI needs to know who runs it. You can sign in with your email address, or give it a license token.
+
+#### Sign in with your email
+
+```bash
+lvglpro login
+```
+
+The CLI asks for your email address and sends a one-time code to it. Type the code to finish. If you run a command before you sign in, the CLI offers to sign you in first.
+
+Without a terminal, for example in a script or an AI agent, sign in in two steps:
+
+```bash
+# Sends the code to your email
+lvglpro login --email you@example.com
+
+# Finishes signing in
+lvglpro login --email you@example.com --code 123456
+```
+
+The session lasts two weeks. After that, sign in again. These commands help you manage it:
+
+| Command  | Purpose                                                  |
+| -------- | -------------------------------------------------------- |
+| `whoami` | Show who the CLI runs as, and the license                |
+| `usage`  | Show how many of today's commands are used and left      |
+| `logout` | Sign out and end the session                             |
+
+With the free Community license, the daily limit resets at 00:00 UTC.
+
+#### Use a license token
+
+Use a token where nobody can type the code from an email. You can get one from your [lvgl.io/pro](https://lvgl.io/pro) dashboard. A token takes precedence over a signed-in session. Provide it in one of two ways:
 
 - **Environment variable (recommended):** set `LVGLPRO_CLI_TOKEN` and the CLI picks it up automatically. This is the best fit for CI, where you'd store the token as an encrypted secret.
 - **Command-line flag:** pass `--token <your-token>` on any command. It takes precedence over the environment variable.

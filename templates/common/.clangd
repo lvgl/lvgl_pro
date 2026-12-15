@@ -1,0 +1,6 @@
+CompileFlags:
+  # The Editor's preview build writes the compile database here
+  CompilationDatabase: preview-build/web
+  # emcc-only flag, unknown to clangd
+  Remove: [--use-port=*]
+

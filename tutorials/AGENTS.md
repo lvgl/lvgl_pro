@@ -6,7 +6,7 @@ How to work in this LVGL Pro project. The UI is written in LVGL Pro XML: HTML-li
 
 1. **Never invent an attribute.** Each widget's exact API is in a schema file, and the schemas are not part of this project. Read the one you need before writing: `lv_slider` is at `https://raw.githubusercontent.com/lvgl/lvgl_pro/master/lvgl_widgets_xml/v<version>/lv_slider.xml`. Style properties and enums are in `globals.xml` in the same folder. [Built-in widgets](https://lvgl.io/docs/pro/built_in_widgets) has the same API as readable pages. Read `lvgl_version` in `project.xml` and use that schema folder: `lvgl_version="9.6.0"` is the folder `v9.6.0`. Reading a subject in `{ }` needs LVGL v9.6 and Editor v2.1+. Below that, an expression is computed only once, so use the [legacy elements](#legacy-elements) instead.
 2. **Reuse before you create.** Read this project's `globals.xml` and `components/` first. The constant, the style and the button you were about to invent are often already there.
-3. **Check your work with the CLI.** After a change, run `lvglpro validate .`, then `generate` and `compile`, then `screenshot` and look at the image: validation says the XML is legal, not that the UI looks right. Run the tests if the project has any. Validate when every file of the change is written: a new component and the screen that uses it are one change. See [With the CLI](#with-the-cli). If the CLI cannot run, say so. If it is not installed, or `lvglpro whoami` shows no login and no token, ask the user to fix it. Do not ask for the token or the login code in the chat.
+3. **Check your work with the CLI.** After a change, run `lvglpro validate .`, then `generate` and `compile`, then `screenshot` and look at the image: validation says the XML is legal, not that the UI looks right. Run the tests if the project has any. Validate when every file of the change is written: a new component and the screen that uses it are one change. See [With the CLI](#with-the-cli). If the CLI is not installed, install it. `validate` needs no login and no token for up to 10 XML files, so a missing login is no reason to skip it. If another command asks for a login, ask the user to sign in. If the CLI cannot run, say so. Do not ask for the token or the login code in the chat.
 4. **Ask the LVGL MCP server about LVGL itself.** `.mcp.json` (and `.vscode/mcp.json` for VS Code) in this folder connects it at `https://lvgl.mcp.kapa.ai/`. Prefer it over recalling LVGL APIs from memory.
 5. **Prefer components.** Components are pure XML, so they can be loaded at runtime without a firmware update. Write a widget only when a part is much simpler in C, for example custom drawing. A widget needs a C implementation and a C parser, and every change needs a new build of the preview. See [Writing a widget](#writing-a-widget).
 
@@ -395,7 +395,9 @@ The preview updates as you type. **Ctrl+E** exports the C code, **Ctrl+B** expor
 
 The CLI is an npm package, not part of this project. It needs Node 18 or newer. Install it once with `npm install --global @lvgl/lvglpro`.
 
-The CLI is free. Without a license, sign in once with `lvglpro login`: it sends a one-time code to your email. The free use has a daily quota of commands, which resets at 00:00 UTC. With a license, set `LVGLPRO_CLI_TOKEN` to the license token, or pass `--token`. A token is used instead of the login. Prefer the environment variable, so the token stays out of shell history and logs, and never commit it.
+**`validate` works without a login or a token** while the project has up to 10 XML files (CLI v2.2.1 or newer). `project.xml` and `globals.xml` count too. So always validate before you answer, also in a chat window where you can run commands.
+
+For a larger project and for the other commands, sign in or use a license. The CLI is free. Without a license, sign in once with `lvglpro login`: it sends a one-time code to your email. The free use has a daily quota of commands, which resets at 00:00 UTC. With a license, set `LVGLPRO_CLI_TOKEN` to the license token, or pass `--token`. A token is used instead of the login. Prefer the environment variable, so the token stays out of shell history and logs, and never commit it.
 
 ```bash
 lvglpro validate   . --errorlimit 25
@@ -405,7 +407,7 @@ lvglpro screenshot . screens/<your_screen>.xml --out /tmp/shot.png --delay 200
 lvglpro run-all-tests .
 ```
 
-Every command except `login`, `logout` and `whoami` needs a token or a login. `lvglpro whoami` shows which one the CLI uses. `lvglpro <command> --help` lists the options.
+`lvglpro whoami` shows whether the CLI uses a login or a token. `lvglpro <command> --help` lists the options.
 
 `screenshot` runs the exported C, and builds it only when there is no build yet. So run `generate` and `compile` first, or it shows the previous build without a warning. It also takes `--target <name>` (default: the first target in `project.xml`) and `--language <code>`.
 

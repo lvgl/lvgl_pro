@@ -28,6 +28,7 @@ Because it's scriptable and headless, the CLI is the bridge between LVGL Pro and
 
 ## License
 
+- **No account:** create a project and validate it, up to 10 XML files. See [Use it without signing in](#use-it-without-signing-in).
 - **Community (free):** for non-commercial projects and for evaluation. You can run a limited number of commands per day. You only need to [sign in with your email](#sign-in-with-your-email).
 - **Paid LVGL Pro license:** for commercial use, with no daily limit. See [Licensing](./editor/license) for the plans.
 
@@ -60,7 +61,25 @@ The package carries its own `lvgl-resources.zip`. On the first run the CLI extra
 
 ### Authentication
 
-The CLI needs to know who runs it. You can sign in with your email address, or give it a license token.
+You can validate a small project without signing in. For everything else, sign in with your email address, or give the CLI a license token.
+
+#### Use it without signing in
+
+From v2.2.1, two commands work right after the installation, with no account and no token:
+
+- `new-project` creates an empty project.
+- `validate` checks a project that has up to 10 XML files. Every XML file in the project counts, including `project.xml` and `globals.xml`.
+
+```bash
+npm install --global @lvgl/lvglpro
+lvglpro new-project my_ui
+# Add your XML files to my_ui, then check them
+lvglpro validate my_ui
+```
+
+This is enough to check the first version of a UI. It also lets an AI agent check its XML before it answers, see [Validate in a chat window](#validate-in-a-chat-window).
+
+For a larger project, or for any other command, sign in.
 
 #### Sign in with your email
 
@@ -68,7 +87,7 @@ The CLI needs to know who runs it. You can sign in with your email address, or g
 lvglpro login
 ```
 
-The CLI asks for your email address and sends a one-time code to it. Type the code to finish. If you run a command before you sign in, the CLI offers to sign you in first.
+The CLI asks for your email address and sends a one-time code to it. Type the code to finish. If you run a command that needs it before you sign in, the CLI offers to sign you in first.
 
 Without a terminal, for example in a script or an AI agent, sign in in two steps:
 
@@ -132,6 +151,7 @@ lvglpro screenshot path/to/project screens/home.xml --out home.png
 
 | Command         | Purpose                                      |
 | --------------- | -------------------------------------------- |
+| `new-project`   | Create an empty XML project                  |
 | `generate`      | Generate C/H code from XML                   |
 | `compile`       | Compile the project (`--target editor\|cli`) |
 | `validate`      | Validate XML and report errors               |
@@ -286,3 +306,17 @@ lvglpro compile path/to/project
 # 3: render what the user will actually see
 lvglpro screenshot path/to/project screens/home.xml --out home.png --delay 200
 ```
+
+### Validate in a chat window
+
+An AI agent does not need your project or your account to check its XML. If the chat can run commands and install npm packages, the agent can install the CLI, create a project, and validate its XML before it answers. This works [without signing in](#use-it-without-signing-in) for up to 10 XML files.
+
+If the agent does not do it on its own, ask for it:
+
+```text
+Create a settings screen in LVGL Pro XML. Before you answer, install @lvgl/lvglpro
+from npm, create a project with "lvglpro new-project my_ui", add your XML to it, and
+run "lvglpro validate my_ui". Fix every error until the validation passes.
+```
+
+`validate` checks that the XML is correct, not that the UI looks right. To let the agent see the result too, sign in and use `screenshot`.

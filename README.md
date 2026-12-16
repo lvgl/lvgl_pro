@@ -105,6 +105,8 @@ An AI agent writing C is working blind. It produces code, then stops and waits f
 
 In LVGL Pro the loop closes. The agent writes XML, validates it with the CLI, renders a screenshot, and compares the result against what was actually asked for. An LVGL-aware MCP server gives it grounded access to the documentation instead of half-remembered APIs. Besides, [`lvgl_widgets_xml`](lvgl_widgets_xml) lists every built-in widget with all of its properties, styles, and enums, so it stops inventing attributes.
 
+Validation works without an account for projects of up to 10 XML files. An agent, even in a chat window that can run commands, can install the CLI from npm and check its XML before it answers.
+
 Every new project comes ready for coding agents. Its `AGENTS.md` teaches the XML syntax and the workflow, and its skills guide larger tasks: converting an LVGL C app, finishing a Figma export, building a UI from an image or an idea, cleaning up XML, adding a display size, and writing the README.
 
 <!-- TODO: short clip of an agent writing XML, screenshotting the result, and correcting itself. -->
@@ -125,7 +127,7 @@ The same holds across hardware. A single project can carry several targets for d
 
 Licensing is per product, not per seat and not per device. A Product license covers the whole team for at least five years, so the yearly cost is less than a single developer's monthly salary.
 
-* **Community:** Free, unlimited seats, for makers, personal use, and open-source projects. The CLI is included: sign in with `lvglpro login`, with a daily command quota.
+* **Community:** Free, unlimited seats, for makers, personal use, and open-source projects. The CLI is included: sign in with `lvglpro login`, with a daily command quota. Validating a project of up to 10 XML files needs no sign-in.
 * **Evaluation:** Free access for testing LVGL Pro with your own designs, code, and development workflow.
 * **Growth:** Custom price for one product, up to 2 active seats. For small and growing companies.
 * **Product:** $20,000 for one product, up to 5 active seats, minimum 5 years. Covers the complete product development team.
@@ -184,9 +186,10 @@ Open the [LVGL Pro Online Viewer](https://viewer.lvgl.io) and select an example 
 
 ### Work with an AI agent
 
-1. Create a project in the Editor.
-2. Install the CLI with `npm install --global @lvgl/lvglpro` (Node 18 or newer), then sign in with `lvglpro login`.
+1. Install the CLI with `npm install --global @lvgl/lvglpro` (Node 18 or newer).
+2. Create a project in the Editor, or with `lvglpro new-project my_ui`.
 3. Open the project folder in your coding agent. It reads `AGENTS.md` from the project root on its own.
+4. The agent can run `lvglpro validate` right away, without an account, while the project has up to 10 XML files. Sign in with `lvglpro login` for larger projects, C export, screenshots, and tests.
 
 ### Examples in the Docs
 

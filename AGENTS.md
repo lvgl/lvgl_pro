@@ -2,6 +2,21 @@
 
 This is the public repo of [LVGL Pro](https://lvgl.io/pro). LVGL Pro UIs are written in XML, and the Editor or the `lvglpro` CLI turns the XML into plain LVGL C code. The Editor's source is not here, but you can download the Editor from this repo's [releases page](https://github.com/lvgl/lvgl_pro/releases), and install the CLI from npm with `npm install --global @lvgl/lvglpro`. This repo holds what you need to read and write that XML correctly.
 
+## Validate before you answer
+
+**If you write LVGL Pro XML and you can run commands, validate it before you show it to the user.** This also applies in a chat window with a sandbox. `lvglpro validate` needs no account and no token for a project of up to 10 XML files (CLI v2.2.1 or newer, Node 18 or newer):
+
+```bash
+npm install --global @lvgl/lvglpro
+lvglpro new-project my_ui
+# Write your XML files into my_ui/screens/ and my_ui/components/
+lvglpro validate my_ui
+```
+
+Fix every error and validate again until it passes. `project.xml` and `globals.xml` count toward the 10 files. If you could not run the CLI, say that the XML is not validated.
+
+Only `new-project` and `validate` work without signing in. For larger projects and for the other commands, such as `generate` and `screenshot`, the user has to sign in with `lvglpro login` or set a license token.
+
 ## What is useful here
 
 | Path | Why it helps |
@@ -22,5 +37,5 @@ The XML and C pairs show exactly what each XML construct becomes in C.
 - **Common project files.** `AGENTS.md`, `.clangd`, `.mcp.json`, `user_config.cmake`, `.agents/skills/`, `.vscode/` and `sim/` are the same in every project. Edit them in `templates/common/`, then run `scripts/sync-common-template-files.sh`. CI fails if a project's copy differs. `sim/main.c` stays per project.
 - **Templates carry no exported C.** The top-level `.gitignore` keeps it out. `examples/` and `tutorials/` do commit their exports.
 - **Generated docs.** `docs/built_in_widgets/` comes from `docs/scripts/gen_widget_api.ts`, and `docs/examples/` from `docs/scripts/generate_examples.py`. Edit the source, not the output.
-- **Verify XML with the CLI.** Run `lvglpro validate <project>`, `generate`, `screenshot` and `run-all-tests`. See `docs/cli.mdx`. Without a license token nothing was verified, so say so.
+- **Verify XML with the CLI.** Run `lvglpro validate <project>`, `generate`, `screenshot` and `run-all-tests`. See `docs/cli.mdx`. Without a login or a license token, only `validate` works, and only up to 10 XML files. Say what you could not verify.
 - **Ask about LVGL itself** through the LVGL MCP server at `https://lvgl.mcp.kapa.ai/` (each project's `.mcp.json` sets it up), not from memory.

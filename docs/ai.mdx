@@ -1,46 +1,81 @@
 ---
 title: AI Integration
-description: Connect AI assistants to LVGL Pro through the LVGL MCP server for grounded documentation answers, and close the loop with the CLI for validation and visual feedback.
+description: Let AI agents create LVGL UIs in XML. Validate with the CLI through npx without an account, learn from real XML in the lvgl_pro repo, and look up the docs with the LVGL MCP server.
 ---
 
-LVGL Pro is built to work hand-in-hand with AI coding assistants. Three pieces make this possible:
+LVGL Pro is built to work with AI coding agents. Three pieces make this possible:
 
-- **The LVGL MCP server** gives the AI accurate, up-to-date knowledge of LVGL and LVGL Pro, so it stops guessing APIs.
-- **The [`lvgl_pro` repo](#lvgl_pro-repo-real-xml-to-learn-from)** gives it real, valid XML to read: the schema of every built-in widget, plus example and template projects.
-- **The [CLI](/cli)** gives the AI objective validation and *eyes*. It can validate XML, generate code, and screenshot the result to verify its own work.
+- **The [CLI](/cli)** checks the XML and takes screenshots, so the agent can verify its own work. An agent can validate a project right away with `npx`, without an account.
+- **The [`lvgl_pro` repo](#lvgl_pro-repo-real-xml-to-learn-from)** has real, valid XML to read: the schema of every built-in widget, plus example and template projects.
+- **The [LVGL MCP server](#the-lvgl-mcp-server)** answers questions from the LVGL documentation.
 
-This page covers the MCP server and the repo. For the validation-and-screenshot loop, see the [CLI page](/cli).
+## Steps for an AI agent
+
+If you are an AI agent, follow these steps to create a UI:
+
+1. Get the [CLI](/cli). Do one of these:
+   - Run it directly with `npx`: `npx -y -p node@24 -p @lvgl/lvglpro lvglpro <command>`. In the steps below, write this in place of `lvglpro`.
+   - Ask the user to install it: `npm install --global @lvgl/lvglpro`
+2. Create a new project: `lvglpro new-project path/to/project`. No login is needed.
+3. Write the XML files. First read the `AGENTS.md` that `new-project` created in the project. Its latest version is [templates/empty/AGENTS.md](https://github.com/lvgl/lvgl_pro/blob/master/templates/empty/AGENTS.md). For the widget schemas and examples, see the [`lvgl_pro` repo](#lvgl_pro-repo-real-xml-to-learn-from).
+4. Validate them: `lvglpro validate path/to/project`. No login is needed for projects of up to 10 XML files. Fix the errors and validate again until there are none.
+5. To take screenshots, validate larger projects, and use every CLI command, sign in. It is free for non-commercial projects and evaluation. If the user does not want to sign in, stop here, and tell them that you did not check how the UI looks.
+   - Ask the user for their email address.
+   - Run `lvglpro login --email <email>` to send them a one-time code.
+   - Run `lvglpro login --email <email> --code <code>` with the code they give you.
+6. Take a screenshot and look at it: `lvglpro screenshot path/to/project screens/<screen>.xml --out screen.png --rebuild --yes`. This needs [emsdk](/cli#install-emsdk). Validation only says that the XML is correct, not that the UI looks right.
+7. Repeat until there are no validation errors and the result is good enough.
+8. If you used the CLI with the Community license, and the project seems to go beyond evaluation or non-commercial use, tell the user that they might need a paid license. Direct them to [plans and pricing](https://lvgl.io/pro/pricing).
+
+## Ask an agent to use the CLI
+
+The first four steps also work in a chat window, if the chat can run commands and download npm packages. If the agent does not use the CLI on its own, ask for it:
+
+```text
+Create a settings screen in LVGL Pro XML. Before you answer, create a project with
+"npx -y -p node@24 -p @lvgl/lvglpro lvglpro new-project my_ui", add your XML to it, and
+run "npx -y -p node@24 -p @lvgl/lvglpro lvglpro validate my_ui". No login is needed.
+Fix every error until the validation passes.
+```
+
+## `lvgl_pro` repo: Real XML to learn from
+
+Agents write better XML when they can read valid XML. The public
+[lvgl/lvgl_pro](https://github.com/lvgl/lvgl_pro) repository has plenty of it:
+
+| Path | What's in it |
+| --- | --- |
+| [`lvgl_widgets_xml/`](https://github.com/lvgl/lvgl_pro/tree/master/lvgl_widgets_xml) | The **XML schema of every built-in LVGL widget**, one folder per LVGL version (e.g. `v9.6.0/`), one `<widget>` file per widget (`lv_slider.xml`, `lv_chart.xml`, ...). Each lists the exact properties, parameters, enums, and elements the tag accepts, with `help` texts. This is the source of truth for "what can I write on this tag?". |
+| [`examples/lvgl_open/`](https://github.com/lvgl/lvgl_pro/tree/master/examples/lvgl_open) | 130+ small, focused example screens (widgets, layouts, styles, scrolling) in one runnable project. `examples/lvgl_pro/` next to it holds the one-per-widget examples embedded in these docs. |
+| [`tutorials/`](https://github.com/lvgl/lvgl_pro/tree/master/tutorials) | A tutorial project with one screen per concept: styles, layouts, animations, assets, data bindings, translations, custom components and widgets, testing. |
+| [`templates/`](https://github.com/lvgl/lvgl_pro/tree/master/templates) | The `basic` project template (a small design system plus reusable components) and the `empty` one. |
+| [`docs/`](https://github.com/lvgl/lvgl_pro/tree/master/docs) | The source of this documentation, as plain Markdown. |
+
+To look up several things, clone it once into a temp folder and search in it:
+
+```bash
+git clone --depth 1 https://github.com/lvgl/lvgl_pro /tmp/lvgl_pro
+grep -rn "start_angle" /tmp/lvgl_pro/lvgl_widgets_xml/v9.6.0/
+```
+
+For a single answer, fetch only the file you need:
+
+```bash
+curl -s https://raw.githubusercontent.com/lvgl/lvgl_pro/master/lvgl_widgets_xml/v9.6.0/lv_slider.xml
+```
+
+<Callout type="info">
+Pick the `lvgl_widgets_xml` folder that matches the `lvgl_version` in your project's `project.xml`.
+The same widget API is also rendered as documentation under [Built-in Widgets](/built_in_widgets).
+</Callout>
 
 ## The LVGL MCP server
 
-The LVGL MCP server is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server, powered by [kapa.ai](https://www.kapa.ai), that answers questions from LVGL's official documentation, forum, and source knowledge with links back to the sources.
+The LVGL MCP server is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server at `https://lvgl.mcp.kapa.ai/`. It answers questions from the official LVGL documentation and forum, with links to the sources. It is read-only, and never edits or runs your code.
 
-Connecting it to your AI assistant means answers are grounded in the real, current docs instead of the model's training data, which is often outdated for a fast-moving library like LVGL.
+LVGL Pro projects already have it configured in `.mcp.json`. Open the project in your AI assistant, approve the server, and log in once. The assistant then uses the server on its own. To make sure that it does, ask it to "check the LVGL docs".
 
-<Callout type="info">
-The server endpoint is `https://lvgl.mcp.kapa.ai/`. It is read-only: it returns documentation answers and never edits or runs your code.
-</Callout>
-
-## Using it
-
-LVGL Pro projects ship with the MCP configuration already in place (in `.mcp.json` at the project root), so supported tools detect it as soon as you open the project.
-
-1. **Open the project** in your AI assistant (e.g. Claude Code) from the project root.
-2. **Approve & authenticate.** On first use, the assistant asks you to approve the server, then walks you through a one-time login. After that it stays connected.
-3. **Ask in plain language.** You don't call the server directly. The assistant invokes it on its own when a question needs LVGL knowledge. A few examples:
-   - *"Create a new screen with 3 sliders and labels showing the sliders' current value."* 
-   - *"How do I create a chart with two series in LVGL?"*
-   - *"dashboard.xml is too complex. Split it into smaller components."*
-
-Phrasing like *"look up"* or *"check the LVGL docs"* nudges the assistant to consult the server rather than answer from memory.
-
-<Callout type="info">
-In Claude Code, run `/mcp` to confirm the `lvgl` server is connected and to see the tools it exposes.
-</Callout>
-
-## Adding it manually
-
-If your project doesn't already include the configuration, add it yourself. For **Claude Code**, create a `.mcp.json` file in your project's root:
+To add the server to another project, create this `.mcp.json` in the project's root for Claude Code:
 
 ```json
 {
@@ -53,73 +88,4 @@ If your project doesn't already include the configuration, add it yourself. For 
 }
 ```
 
-Restart the assistant (or reload the project) and approve the server when prompted.
-
-Other tools use the same idea but look for a different file in a slightly different shape. Most reuse the `mcpServers` structure above. The main differences are the file location and, for VS Code/Copilot, the top-level key (`servers` instead of `mcpServers`):
-
-| Tool | Config file |
-| --- | --- |
-| Claude Code | `.mcp.json` (project root) or `~/.claude.json` (global) |
-| Cursor | `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) |
-| GitHub Copilot (VS Code) | `.vscode/mcp.json`, uses the `servers` key |
-| Gemini CLI | `.gemini/settings.json` (project) or `~/.gemini/settings.json` |
-| Windsurf | `~/.codeium/windsurf/mcp_config.json` |
-
-## `lvgl_pro` repo: Real XML to learn from
-
-Docs explain the concepts, but agents write better XML when they can read actual, valid XML. The
-[lvgl/lvgl_pro](https://github.com/lvgl/lvgl_pro) repository is exactly that, and it's public:
-
-| Path | What's in it |
-| --- | --- |
-| [`lvgl_widgets_xml/`](https://github.com/lvgl/lvgl_pro/tree/master/lvgl_widgets_xml) | The **XML schema of every built-in LVGL widget**, one folder per LVGL version (e.g. `v9.6.0/`), one `<widget>` file per widget (`lv_slider.xml`, `lv_chart.xml`, ...). Each lists the exact properties, parameters, enums, and elements the tag accepts, with `help` texts. This is the source of truth for "what can I write on this tag?". |
-| [`examples/lvgl_open/`](https://github.com/lvgl/lvgl_pro/tree/master/examples/lvgl_open) | 130+ small, focused example screens (widgets, layouts, styles, scrolling) in one runnable project. `examples/lvgl_pro/` next to it holds the one-per-widget examples embedded in these docs. |
-| [`tutorials/`](https://github.com/lvgl/lvgl_pro/tree/master/tutorials) | A tutorial project with one screen per concept: styles, layouts, animations, assets, data bindings, translations, custom components and widgets, testing. |
-| [`templates/`](https://github.com/lvgl/lvgl_pro/tree/master/templates) | The `basic` project template (a small design system plus reusable components) and the `empty` one. |
-| [`docs/`](https://github.com/lvgl/lvgl_pro/tree/master/docs) | The source of this documentation, as plain Markdown. |
-
-Two ways for an agent to use it:
-
-**Clone it once** into a temp folder and grep around freely. This is the cheapest option when the assistant needs
-to look up several things:
-
-```bash
-git clone --depth 1 https://github.com/lvgl/lvgl_pro /tmp/lvgl_pro
-grep -rn "start_angle" /tmp/lvgl_pro/lvgl_widgets_xml/v9.6.0/
-```
-
-**Or fetch single files** over raw HTTP when only one answer is needed:
-
-```bash
-curl -s https://raw.githubusercontent.com/lvgl/lvgl_pro/master/lvgl_widgets_xml/v9.6.0/lv_slider.xml
-```
-
-<Callout type="info">
-Pick the `lvgl_widgets_xml` folder that matches the `lvgl_version` in your project's `project.xml`.
-The same widget API is also rendered as documentation under [Built-in Widgets](/built_in_widgets), which
-the MCP server can search.
-</Callout>
-
-## The AI development loop
-
-The MCP server gives the AI *knowledge*; the [CLI](/cli) closes the loop with *validation* and *eyes*. Together they let the assistant write, check, and visually verify a UI on its own:
-
-<Steps>
-<Step>
-**Ask**: the AI consults the MCP server to check the details of LVGL Open or Pro features, and reads the widget XML and examples from the [`lvgl_pro` repo](#lvgl_pro-repo-real-xml-to-learn-from) for concrete syntax.
-</Step>
-<Step>
-**Write**: it writes or edits XMLs based on the user's request and the information it learned
-</Step>
-<Step>
-**Validate**: run `validate` with the CLI and it returns precise, machine-readable errors to fix, then repeat until clean. `generate` and `compile` with the CLI are also recommended after some iterations to catch all issues.
-</Step>
-<Step>
-**See**: `screenshot` renders the screen to a PNG.
-</Step>
-<Step>
-**Judge**: a vision-capable model compares the image to the intent and iterates from step 1.
-</Step>
-</Steps>
-
-See the [CLI page](/cli) for the full command reference and a ready-to-use CI/CD example.
+Other tools use a similar file in a different place, for example `.cursor/mcp.json` for Cursor. VS Code uses `.vscode/mcp.json`, with `servers` in place of `mcpServers`.

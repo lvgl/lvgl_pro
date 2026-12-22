@@ -1,30 +1,31 @@
 ---
 title: CLI
-description: The LVGL Pro command-line tool generates and compiles C code, validates and tests XML UIs, and captures screenshots — built for CI/CD pipelines and AI-driven workflows.
+description: Create and validate LVGL XML projects from the terminal with npx, without an account. Sign in to export C code, run UI tests, and capture screenshots, for AI agents and CI/CD pipelines.
 ---
 
-The CLI, along with the [Editor](./editor/overview), [Figma plugin](./figma), and [online viewer](./online-viewer), is part of **LVGL Pro**, a professional toolkit to develop embedded UIs.
+The LVGL Pro CLI brings the features of the [Editor](./editor/overview) to the terminal. It validates XML, generates and compiles C code, runs UI tests, and captures screenshots, all without opening a window. This makes it a good fit for AI agents and for continuous integration (CI).
 
-The LVGL Pro CLI is a command line tool bringing the great power of the Editor to the terminal. It's an npm package, [`@lvgl/lvglpro`](https://www.npmjs.com/package/@lvgl/lvglpro), that generates and compiles C code from your XML, validates projects, runs headless UI tests, and captures screenshots, all without opening the GUI.
+It is an npm package, [`@lvgl/lvglpro`](https://www.npmjs.com/package/@lvgl/lvglpro). Along with the Editor, the [Figma plugin](./figma), and the [online viewer](./online-viewer), it is part of **LVGL Pro**, a professional toolkit to develop embedded UIs.
 
-Because it's scriptable and headless, the CLI is the bridge between LVGL Pro and your automation: continuous integration, regression testing, and AI agents that write, validate, and visually verify UI on their own.
+## Quick start
 
-## Why use the CLI?
+Create a project and validate it. You do not need to install the CLI, create an account, or sign in:
 
-<Cards>
-    <Card title="Run in CI/CD">
-        Generate C code, compile, and run UI tests on every push. Catch regressions before they merge, no GUI, no manual
-        steps.
-    </Card>
-    <Card title="Close the AI loop">
-        Let an AI write XML, then `validate` it for instant, machine-readable feedback and `screenshot` it so a vision
-        model can see the result and iterate.
-    </Card>
-    <Card title="Reproducible builds">
-        The same command produces the same C code locally and on your build server. `compare` it against a reference to
-        guarantee deterministic output.
-    </Card>
-</Cards>
+```bash
+# Create an empty project
+npx -y -p node@24 -p @lvgl/lvglpro lvglpro new-project my_ui
+
+# Add your XML files to my_ui, then check them
+npx -y -p node@24 -p @lvgl/lvglpro lvglpro validate my_ui
+```
+
+This works for projects of up to 10 XML files. See [Use it without signing in](#use-it-without-signing-in).
+
+To use the CLI often, [install it](#installation). The command is then just `lvglpro`. To export C code, run tests, or take screenshots, [sign in](#sign-in-with-your-email). It is free for non-commercial projects and evaluation.
+
+<Callout type="info">
+**AI agents:** follow the [Steps for an AI agent](./ai#steps-for-an-ai-agent) to create, validate, and visually check a UI.
+</Callout>
 
 ## License
 
@@ -34,20 +35,35 @@ Because it's scriptable and headless, the CLI is the bridge between LVGL Pro and
 
 ## Installation
 
-1. **Install Node.js** 24 or newer.
-2. **Install the CLI** globally with npm:
+### Run it with npx
+
+You can run every command without installing the CLI. `npx` comes with Node.js, and this command also downloads Node.js 24 for the run, so it works with an older Node.js too:
+
+```bash
+npx -y -p node@24 -p @lvgl/lvglpro lvglpro <command>
+```
+
+### Install it with npm
+
+Install [Node.js](https://nodejs.org) 24 or newer, then install the CLI:
 
 ```bash
 npm install --global @lvgl/lvglpro
 ```
 
-This puts `lvglpro` on your `PATH`.
+This puts `lvglpro` on your `PATH`. The rest of this page uses this short form.
 
 ```bash
 lvglpro --help
 ```
 
-3. **Install emsdk 4.0.6** if you use `compile`, or a command that compiles (`run-test`, `run-all-tests`, `screenshot`). The CLI does not install emsdk. Follow the [emsdk install guide](https://emscripten.org/docs/getting_started/downloads.html) with version `4.0.6`, then put it on your `PATH` or set `EMSDK` to its folder. If the Editor has already installed emsdk on the machine, the CLI uses that copy.
+### Install emsdk
+
+emsdk is the compiler that builds your UI for previews and tests. You need version **4.0.6** for `compile` and for the commands that compile: `run-test`, `run-all-tests`, and `screenshot`. You do not need it for `validate` and `generate`.
+
+The CLI does not install emsdk. Follow the [emsdk install guide](https://emscripten.org/docs/getting_started/downloads.html) with version `4.0.6`, then put it on your `PATH` or set `EMSDK` to its folder. If the Editor has already installed emsdk on the machine, the CLI uses that copy.
+
+### Resource cache
 
 The package carries its own `lvgl-resources.zip`. On the first run the CLI extracts it into a local cache, so later runs start faster:
 
@@ -59,29 +75,20 @@ The package carries its own `lvgl-resources.zip`. On the first run the CLI extra
 
 `generate` and `compile` take `--skip-resources` to skip the hash check and the copy when the cache is already prepared.
 
-### Authentication
+## Authentication
 
 You can validate a small project without signing in. For everything else, sign in with your email address, or give the CLI a license token.
 
-#### Use it without signing in
+### Use it without signing in
 
-From v2.2.1, two commands work right after the installation, with no account and no token:
+From v2.2.1, two commands work with no account and no token:
 
 - `new-project` creates an empty project.
-- `validate` checks a project that has up to 10 XML files. Every XML file in the project counts, including `project.xml` and `globals.xml`.
-
-```bash
-npm install --global @lvgl/lvglpro
-lvglpro new-project my_ui
-# Add your XML files to my_ui, then check them
-lvglpro validate my_ui
-```
-
-This is enough to check the first version of a UI. It also lets an AI agent check its XML before it answers, see [Validate in a chat window](#validate-in-a-chat-window).
+- `validate` checks a project that has up to 10 XML files. Every XML file in the project counts, including `project.xml`, `globals.xml`, and `translations.xml`. An empty project already has these three.
 
 For a larger project, or for any other command, sign in.
 
-#### Sign in with your email
+### Sign in with your email
 
 ```bash
 lvglpro login
@@ -109,12 +116,12 @@ The session lasts two weeks. After that, sign in again. These commands help you 
 
 With the free Community license, the daily limit resets at 00:00 UTC.
 
-#### Use a license token
+### Use a license token
 
 Use a token where nobody can type the code from an email. You can get one from your [lvgl.io/pro](https://lvgl.io/pro) dashboard. A token takes precedence over a signed-in session. Provide it in one of two ways:
 
 - **Environment variable (recommended):** set `LVGLPRO_CLI_TOKEN` and the CLI picks it up automatically. This is the best fit for CI, where you'd store the token as an encrypted secret.
-- **Command-line flag:** pass `--token <your-token>` on any command. It takes precedence over the environment variable.
+- **Command-line flag:** pass `--token <your-token>` on any project command. It takes precedence over the environment variable.
 
 ```bash
 # Picked up automatically from the environment
@@ -129,65 +136,31 @@ lvglpro generate path/to/project --token "your-token"
 Treat the token like a password. Prefer `LVGLPRO_CLI_TOKEN` over `--token` so it doesn't leak into shell history or CI logs, and never commit it to your repository.
 </Callout>
 
-## Quick start
-
-```bash
-# Generate C and H files from your XML project
-lvglpro generate path/to/project
-
-# Validate XML and report problems
-lvglpro validate path/to/project
-
-# Compile and run all UI tests headlessly
-lvglpro run-all-tests path/to/project
-
-# Capture a screen as a PNG
-lvglpro screenshot path/to/project screens/home.xml --out home.png
-```
-
 ## Commands
 
 ### Reference
 
-| Command         | Purpose                                      |
-| --------------- | -------------------------------------------- |
-| `new-project`   | Create an empty XML project                  |
-| `generate`      | Generate C/H code from XML                   |
-| `compile`       | Compile the project (`--target editor\|cli`) |
-| `validate`      | Validate XML and report errors               |
-| `run-test`      | Run a single UI test                         |
-| `run-all-tests` | Run all UI tests                             |
-| `screenshot`    | Capture a screen as a PNG                    |
-| `compare`       | Compare generated code against a reference   |
+| Command         | Purpose                                                | Without signing in |
+| --------------- | ------------------------------------------------------ | ------------------ |
+| `new-project`   | Create an empty XML project                            | Yes                |
+| `validate`      | Validate XML and report errors                         | Up to 10 XML files |
+| `generate`      | Generate C/H code from XML                             | No                 |
+| `compile`       | Compile the project (`--target editor\|cli`)           | No                 |
+| `run-test`      | Run a single UI test                                   | No                 |
+| `run-all-tests` | Run all UI tests                                       | No                 |
+| `screenshot`    | Capture a screen as a PNG                              | No                 |
+| `assets`        | Show how much memory the images and fonts use          | No                 |
+| `compare`       | Compare generated code against a reference             | No                 |
 
 Run `lvglpro <command> --help` for the full, up-to-date options of any command.
 
-### generate
+### new-project
 
-Generate C and H code from the project's XML files.
-
-```bash
-lvglpro generate <project-path> [options]
-```
-
-| Option            | Description           |
-| ----------------- | --------------------- |
-| `--ignore-fonts`  | Skip font conversion  |
-| `--ignore-images` | Skip image conversion |
-
-### compile
-
-Compile the project into a runnable binary (runtime) for previewing or testing.
-
-The runtime contains the compiled LVGL, the C code of the UI project, and some editor-specific C code. It is required to run the UI in the Editor or in the CLI.
+Create an empty XML project. The folder must not exist yet, or it must be empty.
 
 ```bash
-lvglpro compile <project-path> [options]
+lvglpro new-project <project-path>
 ```
-
-| Option                   | Description                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `--target <editor\|cli>` | Build target: `editor` creates a runtime for the Editor application, `cli` one to be used for testing. |
 
 ### validate
 
@@ -201,6 +174,34 @@ lvglpro validate <project-path> [options]
 | ---------------------- | --------------------------------- |
 | `-l, --errorlimit <n>` | Maximum number of errors to print |
 
+### generate
+
+Generate C and H code from the project's XML files.
+
+```bash
+lvglpro generate <project-path> [options]
+```
+
+| Option            | Description                                               |
+| ----------------- | --------------------------------------------------------- |
+| `--ignore-fonts`  | Skip font conversion                                      |
+| `--ignore-images` | Skip image conversion                                     |
+| `--force`         | Generate even if nothing changed since the last `generate` |
+
+### compile
+
+Compile the project into a runnable binary (runtime) for previewing or testing.
+
+The runtime contains the compiled LVGL, the C code of the UI project, and some editor-specific C code. It is required to run the UI in the Editor or in the CLI.
+
+```bash
+lvglpro compile <project-path> [options]
+```
+
+| Option                   | Description                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `--target <editor\|cli>` | Build target: `editor` creates a runtime for the Editor application, `cli` one to be used for testing (default: `cli`). |
+
 ### run-test / run-all-tests
 
 Run headless UI interaction tests defined in XML. `run-test` runs one file; `run-all-tests` discovers and runs every test in the project.
@@ -210,32 +211,49 @@ lvglpro run-test <project-path> <testing-file> [options]
 lvglpro run-all-tests <project-path> [options]
 ```
 
-| Option           | Description                                                             |
-| ---------------- | ----------------------------------------------------------------------- |
-| `--slowdown <n>` | Slow execution down N times for debugging (`0` = no delay, the default) |
+| Option            | Description                                                             |
+| ----------------- | ----------------------------------------------------------------------- |
+| `--slowdown <n>`  | Slow execution down N times for debugging (`0` = no delay, the default) |
+| `--target <name>` | The `project.xml` target to test (default: the first target)            |
 
 `<testing-file>` is the path to a test XML, relative to `<project-path>`.
 
 ### screenshot
 
-Render a screen and save it as a PNG. Perfect for visual diffs and AI vision feedback.
+Render a screen and save it as a PNG, for example to compare images or to let an AI agent see the UI.
 
 ```bash
 lvglpro screenshot <project-path> <screen> [options]
 ```
 
-| Option         | Description                                                         |
-| -------------- | ------------------------------------------------------------------- |
-| `--out <file>` | Output file name for the screenshot                                 |
-| `--delay <ms>` | Wait before capturing, e.g. to let animations settle (default: `0`) |
-| `--target <name>` | The `project.xml` target to capture (default: the first target)  |
-| `--language <code>` | The language to capture the screen in (default: `en`)          |
+| Option                   | Description                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `--out <file>`           | Output file name for the screenshot                                                                      |
+| `--rebuild`              | Generate the code and rebuild the runtime before the screenshot                                          |
+| `--delay <ms>`           | Wait before capturing, e.g. to let animations settle (default: `0`)                                      |
+| `--target <name>`        | The `project.xml` target to capture (default: the first target)                                          |
+| `--language <code>`      | The language to capture the screen in (default: `en`)                                                    |
+| `--subject <name=value>` | Set a subject from `globals.xml` before the screenshot, e.g. `subject_page=3`. You can use it many times |
+| `-y, --yes`              | Replace an existing output file without asking                                                           |
 
 `<screen>` is the path of the screen to capture, relative to `<project-path>`.
 
-`screenshot` builds the runtime from the exported C only if there is no runtime yet. After a change
-that the C code carries, such as a font with `as_file="false"` or a widget, run `generate` and then
-`compile` before `screenshot`. Otherwise the screenshot shows the previous build, without a warning.
+`screenshot` builds the runtime from the exported C code only if there is no runtime yet. After you
+change the project, add `--rebuild`, or run `generate` and then `compile` first. Otherwise the
+screenshot may not show the changes. The CLI warns you if the XML is newer than the generated code.
+
+### assets
+
+Show how much of each memory region the images and fonts in `globals.xml` use, for each target.
+
+```bash
+lvglpro assets <project-path> [options]
+```
+
+| Option            | Description                                                      |
+| ----------------- | ---------------------------------------------------------------- |
+| `--target <name>` | The `project.xml` target to report on (default: all targets)     |
+| `--json`          | Print the report as JSON                                         |
 
 ### compare
 
@@ -245,7 +263,7 @@ Compare two project directories by file presence and normalized content. Use it 
 lvglpro compare <generated-path> <reference-path>
 ```
 
-## Use case: CI/CD pipelines
+## Use it in CI/CD pipelines
 
 Run the CLI on every pull request to generate code, compile it, and run your UI tests automatically. Here's a GitHub Actions workflow that does exactly that:
 
@@ -285,38 +303,3 @@ jobs:
 ```
 
 The [project's own PR-check workflow](https://github.com/lvgl/lvgl_pro/blob/master/.github/workflows/pr-check.yml) runs the same steps against a real project.
-
-
-## Use case: AI-driven UI development
-
-The CLI gives an AI agent two things a language model otherwise lacks: **objective validation** and **eyes**. Together they form a closed feedback loop the model can run on its own.
-
-1. **Generate**: the AI writes or edits XML for a component or screen.
-2. **Validate**: `validate` returns precise, machine-readable errors. The AI fixes them and repeats until the project is clean. `generate` can also be used to export code.
-3. **See**: `screenshot` renders the screen to a PNG.
-4. **Judge**: a vision-capable model inspects the image, compares it to the intent, and decides what to change.
-5. **Iterate**: back to step 1 until the UI looks right.
-
-```bash
-# 1–2: write XML, then check it
-lvglpro validate path/to/project --errorlimit 25
-lvglpro generate path/to/project
-lvglpro compile path/to/project
-
-# 3: render what the user will actually see
-lvglpro screenshot path/to/project screens/home.xml --out home.png --delay 200
-```
-
-### Validate in a chat window
-
-An AI agent does not need your project or your account to check its XML. If the chat can run commands and install npm packages, the agent can install the CLI, create a project, and validate its XML before it answers. This works [without signing in](#use-it-without-signing-in) for up to 10 XML files.
-
-If the agent does not do it on its own, ask for it:
-
-```text
-Create a settings screen in LVGL Pro XML. Before you answer, install @lvgl/lvglpro
-from npm, create a project with "lvglpro new-project my_ui", add your XML to it, and
-run "lvglpro validate my_ui". Fix every error until the validation passes.
-```
-
-`validate` checks that the XML is correct, not that the UI looks right. To let the agent see the result too, sign in and use `screenshot`.

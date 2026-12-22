@@ -177,7 +177,7 @@ compare subjects and screenshots.
 | `test_target_slider.xml` | Dragging the slider on `screen_settings` from left to right sets `subject_target_temp` to 30. Compares the screen with `target_30.png` |
 
 The tests run on the PC, not on the device, with the LVGL Pro CLI. Install it once
-(Node 18 or newer):
+(Node 24 or newer):
 
 ```bash
 npm install --global @lvgl/lvglpro

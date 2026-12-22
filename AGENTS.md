@@ -4,7 +4,7 @@ This is the public repo of [LVGL Pro](https://lvgl.io/pro). LVGL Pro UIs are wri
 
 ## Validate before you answer
 
-**If you write LVGL Pro XML and you can run commands, validate it before you show it to the user.** This also applies in a chat window with a sandbox. `lvglpro validate` needs no account and no token for a project of up to 10 XML files (CLI v2.2.1 or newer, Node 18 or newer):
+**If you write LVGL Pro XML and you can run commands, validate it before you show it to the user.** This also applies in a chat window with a sandbox. `lvglpro validate` needs no account and no token for a project of up to 10 XML files (CLI v2.2.1 or newer, Node 24 or newer):
 
 ```bash
 npm install --global @lvgl/lvglpro
@@ -13,7 +13,9 @@ lvglpro new-project my_ui
 lvglpro validate my_ui
 ```
 
-Fix every error and validate again until it passes. `project.xml` and `globals.xml` count toward the 10 files. If you could not run the CLI, say that the XML is not validated.
+If you cannot install it, run it with `npx -y -p node@24 -p @lvgl/lvglpro lvglpro <command>` instead.
+
+Fix every error and validate again until it passes. If you could not run the CLI, say that the XML is not validated.
 
 Only `new-project` and `validate` work without signing in. For larger projects and for the other commands, such as `generate` and `screenshot`, the user has to sign in with `lvglpro login` or set a license token.
 

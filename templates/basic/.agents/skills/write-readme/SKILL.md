@@ -101,7 +101,7 @@ Facts to state about the generated code:
 
 Facts to state about the tests:
 
-- The CLI runs them: `npm install --global @lvgl/lvglpro` (Node 18 or newer). It
+- The CLI runs them: `npm install --global @lvgl/lvglpro` (Node 24 or newer). It
   needs an LVGL Pro license token in `LVGLPRO_CLI_TOKEN`, see the
   [CLI docs](https://lvgl.io/docs/pro/cli). Without the token every
   project command stops with "No token provided" and exit code 1. `--help` and

@@ -186,7 +186,7 @@ Open the [LVGL Pro Online Viewer](https://viewer.lvgl.io) and select an example 
 
 ### Work with an AI agent
 
-1. Install the CLI with `npm install --global @lvgl/lvglpro` (Node 18 or newer).
+1. Install the CLI with `npm install --global @lvgl/lvglpro` (Node 24 or newer).
 2. Create a project in the Editor, or with `lvglpro new-project my_ui`.
 3. Open the project folder in your coding agent. It reads `AGENTS.md` from the project root on its own.
 4. The agent can run `lvglpro validate` right away, without an account, while the project has up to 10 XML files. Sign in with `lvglpro login` for larger projects, C export, screenshots, and tests.

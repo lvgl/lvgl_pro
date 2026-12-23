@@ -1,12 +1,12 @@
 # AGENTS.md
 
-How to work in this LVGL Pro project. The UI is written in LVGL Pro XML: HTML-like markup that the Editor or the CLI turns into plain LVGL C code. You do not hand-write the C.
+How to work in this LVGL Pro project. The UI is written in LVML (LVGL XML): HTML-like markup that the Editor or the CLI turns into plain LVGL C code. You do not hand-write the C.
 
 ## Ground rules
 
 1. **Never invent an attribute.** Each widget's exact API is in a schema file, and the schemas are not part of this project. Read the one you need before writing: `lv_slider` is at `https://raw.githubusercontent.com/lvgl/lvgl_pro/master/lvgl_widgets_xml/v<version>/lv_slider.xml`. Style properties and enums are in `globals.xml` in the same folder. [Built-in widgets](https://lvgl.io/docs/pro/built_in_widgets) has the same API as readable pages. Read `lvgl_version` in `project.xml` and use that schema folder: `lvgl_version="9.6.0"` is the folder `v9.6.0`. Reading a subject in `{ }` needs LVGL v9.6 and Editor v2.1+. Below that, an expression is computed only once, so use the [legacy elements](#legacy-elements) instead.
 2. **Reuse before you create.** Read this project's `globals.xml` and `components/` first. The constant, the style and the button you were about to invent are often already there.
-3. **Check your work with the CLI.** After a change, run `lvglpro validate .`, then `generate` and `compile`, then `screenshot` and look at the image: validation says the XML is legal, not that the UI looks right. Run the tests if the project has any. Validate when every file of the change is written: a new component and the screen that uses it are one change. See [With the CLI](#with-the-cli). If the CLI is not installed, install it, or run it with `npx -y -p node@24 -p @lvgl/lvglpro lvglpro <command>`. `validate` needs no login and no token for up to 10 XML files, so a missing login is no reason to skip it. Without a login, stop after `validate`, tell the user which checks you skipped, and say that signing in unlocks them. If the CLI cannot run, say so.
+3. **Check your work with the CLI.** After a change, run `lvglpro validate .`, then `generate` and `compile`, then `screenshot` and look at the image: validation says the XML is legal, not that the UI looks right. Run the tests if the project has any. Validate when every file of the change is written: a new component and the screen that uses it are one change. See [With the CLI](#with-the-cli). If the CLI is not installed, install it, or run it with `npx -y -p node@24 -p @lvgl/lvglpro lvglpro <command>`. `validate` needs no login and no token for up to 10 XML files, so a missing login is no reason to skip it. Without a login, stop after `validate`, tell the user which checks you skipped, and ask them to sign in to unlock them. Do not switch the UI to C because of the missing login. If the CLI cannot run, say so.
 4. **Ask the LVGL MCP server about LVGL itself.** `.mcp.json` (and `.vscode/mcp.json` for VS Code) in this folder connects it at `https://lvgl.mcp.kapa.ai/`. Prefer it over recalling LVGL APIs from memory.
 5. **Prefer components.** Components are pure XML, so they can be loaded at runtime without a firmware update. Write a widget only when a part is much simpler in C, for example custom drawing. A widget needs a C implementation and a C parser, and every change needs a new build of the preview. See [Writing a widget](#writing-a-widget).
 
@@ -335,12 +335,14 @@ Still supported, and common in older projects. Prefer the current form in new XM
 
 | Legacy | Current |
 | --- | --- |
-| `$prop`, `#const` | `{prop}`, `{const}` |
+| `$prop`, `#const` | `{prop}`, `{const}`, except in `<convert>` (see below) |
 | `<bind_style name="s" subject="x" ref_value="1"/>` | `<style name="s" enabled="{x == 1}"/>` |
 | `<bind_style_prop prop="bg_color" subject="x" .../>` | an expression on a local style property |
 | `<bind_flag_if_eq subject="x" flag="hidden" ref_value="0"/>` | `hidden="{x == 0}"` |
 | `<bind_state_if_gt subject="x" state="checked" ref_value="30"/>` | `checked="{x > 30}"` |
 | `<subject_set_int_event>`, `<subject_toggle_event>`, `<subject_increment_event>` | `<set_subject_event value="{...}"/>` |
+
+The attributes of `<convert>` take a literal value or `#const`. `{const}` fails validation there.
 
 `bind_flag_*` takes a `flag`, `bind_state_*` takes a `state`, and both come in `if_eq`, `if_not_eq`, `if_gt`, `if_ge`, `if_lt`, `if_le`. The old subject events take an event name in `trigger`, never a condition, and `<subject_increment_event>` is the only one with `rollover`.
 
@@ -397,7 +399,7 @@ The CLI is an npm package, not part of this project. It needs Node 24 or newer. 
 
 **`validate` works without a login or a token** while the project has up to 10 XML files (CLI v2.2.1 or newer). `project.xml`, `globals.xml` and `translations.xml` count too. So always validate before you answer, also in a chat window where you can run commands.
 
-For a larger project and for the other commands, sign in or use a license. The CLI is free. Without a license, sign in once with `lvglpro login`: it sends a one-time code to your email. The free use has a daily quota of commands, which resets at 00:00 UTC. With a license, set `LVGLPRO_CLI_TOKEN` to the license token, or pass `--token`. A token is used instead of the login. Prefer the environment variable, so the token stays out of shell history and logs, and never commit it.
+For a larger project and for the other commands, the user signs in or uses a license. `new-project` and `validate` need no EULA acceptance, but signing in includes accepting the EULA, so ask the user to run `lvglpro login` themselves: it sends a one-time code to their email. Signing in is free for evaluation and non-commercial use. The free use has a daily quota of commands, which resets at 00:00 UTC. With a license, set `LVGLPRO_CLI_TOKEN` to the license token, or pass `--token`. A token is used instead of the login. Prefer the environment variable, so the token stays out of shell history and logs, and never commit it.
 
 ```bash
 lvglpro validate   . --errorlimit 25

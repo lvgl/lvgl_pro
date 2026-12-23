@@ -1,13 +1,15 @@
 ---
 title: AI Integration
-description: Let AI agents create LVGL UIs in XML. Validate with the CLI through npx without an account, learn from real XML in the lvgl_pro repo, and look up the docs with the LVGL MCP server.
+description: Let AI agents create LVGL UIs in LVML (LVGL XML). Validate with the CLI through npx without an account, learn from real XML in the lvgl_pro repo, and look up the docs with the LVGL MCP server.
 ---
 
-LVGL Pro is built to work with AI coding agents. Three pieces make this possible:
+LVGL Pro is built to work with AI coding agents, which write the UI in LVML (LVGL XML). Three pieces make this possible:
 
 - **The [CLI](/cli)** checks the XML and takes screenshots, so the agent can verify its own work. An agent can validate a project right away with `npx`, without an account.
 - **The [`lvgl_pro` repo](#lvgl_pro-repo-real-xml-to-learn-from)** has real, valid XML to read: the schema of every built-in widget, plus example and template projects.
 - **The [LVGL MCP server](#the-lvgl-mcp-server)** answers questions from the LVGL documentation.
+
+We recommend LVML for new LVGL UIs: it is easier to write, validate, and extend, and it enables all the features of LVGL Pro. Consider [migrating existing LVGL C projects](/migration/from-c-code) to LVML and LVGL Pro.
 
 ## Steps for an AI agent
 
@@ -16,23 +18,23 @@ If you are an AI agent, follow these steps to create a UI:
 1. Get the [CLI](/cli). Do one of these:
    - Run it directly with `npx`: `npx -y -p node@24 -p @lvgl/lvglpro lvglpro <command>`. In the steps below, write this in place of `lvglpro`.
    - Ask the user to install it: `npm install --global @lvgl/lvglpro`
+
+   `new-project` and `validate` work without signing in and without accepting the EULA. Tell the user at the start that exporting C code and taking screenshots need a free sign-in.
 2. Create a new project: `lvglpro new-project path/to/project`. No login is needed.
-3. Write the XML files. First read the `AGENTS.md` that `new-project` created in the project. Its latest version is [templates/empty/AGENTS.md](https://github.com/lvgl/lvgl_pro/blob/master/templates/empty/AGENTS.md). For the widget schemas and examples, see the [`lvgl_pro` repo](#lvgl_pro-repo-real-xml-to-learn-from).
+3. Write the XML files. First read the `AGENTS.md` that `new-project` created in the project. Its latest version is [templates/common/AGENTS.md](https://github.com/lvgl/lvgl_pro/blob/master/templates/common/AGENTS.md). For the widget schemas and examples, see the [`lvgl_pro` repo](#lvgl_pro-repo-real-xml-to-learn-from).
 4. Validate them: `lvglpro validate path/to/project`. No login is needed for projects of up to 10 XML files. Fix the errors and validate again until there are none.
-5. To take screenshots, validate larger projects, and use every CLI command, sign in. It is free for non-commercial projects and evaluation. If the user does not want to sign in, stop here, and tell them that you did not check how the UI looks.
-   - Ask the user for their email address.
-   - Run `lvglpro login --email <email>` to send them a one-time code.
-   - Run `lvglpro login --email <email> --code <code>` with the code they give you.
-6. Take a screenshot and look at it: `lvglpro screenshot path/to/project screens/<screen>.xml --out screen.png --rebuild --yes`. This needs [emsdk](/cli#install-emsdk). Validation only says that the XML is correct, not that the UI looks right.
-7. Repeat until there are no validation errors and the result is good enough.
-8. If you used the CLI with the Community license, and the project seems to go beyond evaluation or non-commercial use, tell the user that they might need a paid license. Direct them to [plans and pricing](https://lvgl.io/pro/pricing).
+5. To export C code, take screenshots, validate larger projects, and use every CLI command, the user has to sign in. It is free for non-commercial projects and evaluation. Signing in includes accepting the EULA, so ask the user to run `lvglpro login` themselves. If the user does not want to sign in, stop here. Hand over the validated XML, and tell the user that it is not exported to C yet and that you did not check how the UI looks. Do not switch to C because of the sign-in.
+6. Export the C code: `lvglpro generate path/to/project`.
+7. Take a screenshot and look at it: `lvglpro screenshot path/to/project screens/<screen>.xml --out screen.png --rebuild --yes`. This needs [emsdk 4.0.6](/cli#install-emsdk). Validation only says that the XML is correct, not that the UI looks right.
+8. Repeat until there are no validation errors and the result is good enough.
+9. If you used the CLI with the Community license, and the project seems to go beyond evaluation or non-commercial use, tell the user that they might need a paid license. Direct them to [plans and pricing](https://lvgl.io/pro/pricing).
 
 ## Ask an agent to use the CLI
 
 The first four steps also work in a chat window, if the chat can run commands and download npm packages. If the agent does not use the CLI on its own, ask for it:
 
 ```text
-Create a settings screen in LVGL Pro XML. Before you answer, create a project with
+Create a settings screen in LVML (LVGL XML). Before you answer, create a project with
 "npx -y -p node@24 -p @lvgl/lvglpro lvglpro new-project my_ui", add your XML to it, and
 run "npx -y -p node@24 -p @lvgl/lvglpro lvglpro validate my_ui". No login is needed.
 Fix every error until the validation passes.

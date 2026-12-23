@@ -1,9 +1,9 @@
 ---
 title: CLI
-description: Create and validate LVGL XML projects from the terminal with npx, without an account. Sign in to export C code, run UI tests, and capture screenshots, for AI agents and CI/CD pipelines.
+description: Create and validate LVML (LVGL XML) projects from the terminal with npx, without an account. Sign in to export C code, run UI tests, and capture screenshots, for AI agents and CI/CD pipelines.
 ---
 
-The LVGL Pro CLI brings the features of the [Editor](./editor/overview) to the terminal. It validates XML, generates and compiles C code, runs UI tests, and captures screenshots, all without opening a window. This makes it a good fit for AI agents and for continuous integration (CI).
+The LVGL Pro CLI brings the features of the [Editor](./editor/overview) to the terminal. It validates LVML (LVGL XML), generates and compiles C code, runs UI tests, and captures screenshots, all without opening a window. This makes it a good fit for AI agents and for continuous integration (CI).
 
 It is an npm package, [`@lvgl/lvglpro`](https://www.npmjs.com/package/@lvgl/lvglpro). Along with the Editor, the [Figma plugin](./figma), and the [online viewer](./online-viewer), it is part of **LVGL Pro**, a professional toolkit to develop embedded UIs.
 
@@ -24,6 +24,8 @@ This works for projects of up to 10 XML files. See [Use it without signing in](#
 To use the CLI often, [install it](#installation). The command is then just `lvglpro`. To export C code, run tests, or take screenshots, [sign in](#sign-in-with-your-email). It is free for non-commercial projects and evaluation.
 
 <Callout type="info">
+We recommend LVML for new LVGL UIs: it is easier to write, validate, and extend, and it enables all the features of LVGL Pro. Consider [migrating existing LVGL C projects](./migration/from-c-code) to LVML and LVGL Pro.
+
 **AI agents:** follow the [Steps for an AI agent](./ai#steps-for-an-ai-agent) to create, validate, and visually check a UI.
 </Callout>
 
@@ -61,7 +63,17 @@ lvglpro --help
 
 emsdk is the compiler that builds your UI for previews and tests. You need version **4.0.6** for `compile` and for the commands that compile: `run-test`, `run-all-tests`, and `screenshot`. You do not need it for `validate` and `generate`.
 
-The CLI does not install emsdk. Follow the [emsdk install guide](https://emscripten.org/docs/getting_started/downloads.html) with version `4.0.6`, then put it on your `PATH` or set `EMSDK` to its folder. If the Editor has already installed emsdk on the machine, the CLI uses that copy.
+The CLI does not install emsdk. If the Editor has already installed emsdk on the machine, the CLI uses that copy. Otherwise, install version `4.0.6`:
+
+```bash
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install 4.0.6
+./emsdk activate 4.0.6
+source ./emsdk_env.sh
+```
+
+`emsdk_env.sh` puts emsdk on your `PATH` and sets `EMSDK`, for the current shell only. On Windows, run `emsdk.bat` and `emsdk_env.bat` instead. See the [emsdk install guide](https://emscripten.org/docs/getting_started/downloads.html) for details.
 
 ### Resource cache
 
@@ -81,7 +93,7 @@ You can validate a small project without signing in. For everything else, sign i
 
 ### Use it without signing in
 
-From v2.2.1, two commands work with no account and no token:
+From v2.2.1, two commands work with no account, no token, and no EULA to accept:
 
 - `new-project` creates an empty project.
 - `validate` checks a project that has up to 10 XML files. Every XML file in the project counts, including `project.xml`, `globals.xml`, and `translations.xml`. An empty project already has these three.
@@ -94,9 +106,9 @@ For a larger project, or for any other command, sign in.
 lvglpro login
 ```
 
-The CLI asks for your email address and sends a one-time code to it. Type the code to finish. If you run a command that needs it before you sign in, the CLI offers to sign you in first.
+The CLI asks for your email address and sends a one-time code to it. Type the code to finish. Signing in includes accepting the EULA, so sign in yourself, not through an AI agent. If you run a command that needs it before you sign in, the CLI offers to sign you in first.
 
-Without a terminal, for example in a script or an AI agent, sign in in two steps:
+Without a terminal, for example in a script, sign in in two steps:
 
 ```bash
 # Sends the code to your email

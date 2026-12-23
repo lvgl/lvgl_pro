@@ -64,21 +64,21 @@ If you are already familiar with the C API of LVGL, XML will be familiar too, be
 
 ```xml
 <screen>
-	<view>
-		<column gap="{space_lg}" pad="{space_lg}">
-			<lv_label text="Device Dashboard" style_text_font="font_h3" />
+  <view>
+    <column gap="{space_lg}" pad="{space_lg}">
+      <lv_label text="Device Dashboard" style_text_font="font_h3" />
 
-			<row vertical_align="center" gap="12" pad="4">
-				<lv_slider width="240" bind_value="subject_brightness" />
-				<lv_label text="{subject_brightness}" />
-			</row>
+      <row vertical_align="center" gap="12" pad="4">
+        <lv_slider width="240" bind_value="subject_brightness" />
+        <lv_label text="{subject_brightness}" />
+      </row>
 
-			<lv_button>
-				<lv_label text="Apply Setting" />
-				<event_cb callback="my_callback" trigger="clicked" />
-			</lv_button>
-		</column>
-	</view>
+      <lv_button>
+        <lv_label text="Apply Setting" />
+        <event_cb callback="my_callback" trigger="clicked" />
+      </lv_button>
+    </column>
+  </view>
 </screen>
 ```
 

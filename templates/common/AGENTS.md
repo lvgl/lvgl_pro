@@ -20,20 +20,8 @@ How to work in this LVGL Pro project. The UI is written in LVML (LVGL XML): HTML
 | All CLI commands and options | [CLI](https://lvgl.io/docs/pro/cli) |
 | What does real, good XML look like? | This project's own files, then in [lvgl/lvgl_pro](https://github.com/lvgl/lvgl_pro): `examples/lvgl_open/` (130+ small example screens), `tutorials/` (one screen per concept), `templates/basic/` (a small design system with reusable components) |
 | Anything about LVGL itself | The MCP server in `.mcp.json` |
-
-## Skills
-
-For a larger task, check this list. If a skill matches, read its `.agents/skills/<name>/SKILL.md` and follow it.
-
-| Skill | Use it when the user wants to |
-| --- | --- |
-| `open-to-xml` | move an LVGL C application, a running LVGL app, or `lv_demo` code to XML |
-| `figma-to-xml` | finish and check XML that the LVGL Pro Figma plugin exported |
-| `image-to-xml` | build screens and components from an image of a UI: a screenshot, a mockup, a photo, or a sketch |
-| `idea-to-xml` | build a UI from a text description or an idea |
-| `improve-xml` | clean up, refactor, optimize, or review the XML, or add tests to it |
-| `add-target` | support another display, board, or screen resolution |
-| `write-readme` | write or update `README.md` for the developer who adds the UI to an application |
+| How to convert an LVGL C application to XML? | [Migration from C code](https://lvgl.io/docs/pro/migration/from-c-code). The `lvgl_app2pro` tool reads the widgets of the running app. It is in `tools/lvgl_app2pro/` of [lvgl/lvgl_pro](https://github.com/lvgl/lvgl_pro) |
+| How to work with a Figma export? | [Figma plugin](https://lvgl.io/docs/pro/figma). A new export overwrites every file marked `OWNED_BY=FIGMA`. Before you edit one, change the mark to `OWNED_BY=USER`: later exports then skip that file |
 
 ## Project layout
 
@@ -278,6 +266,9 @@ Register images in the `<images>` block of `globals.xml`, then use the name. `<d
 
 Use them as `<lv_image src="icon_home"/>` or `style_bg_image_src="icon_home"`. The color formats are `i1`-`i8`, `a1`-`a8`, `rgb565`, `rgb565a8`, `rgb888` and `argb8888`.
 
+- **SVG icons:** many icon sets use `currentColor`, which `<convert>` renders as nothing. Replace it with a real color in the SVG first.
+- **One-color icons:** `a8` takes 1 byte per pixel, `argb8888` takes 4. Set the color with `style_image_recolor` and `style_image_recolor_opa="100%"`.
+
 ### Fonts
 
 Register fonts from TTF files in the `<fonts>` block of `globals.xml`. `<bin>` renders the glyphs to bitmaps in one size. `<tiny_ttf>` renders from the TTF at runtime and works on MCUs too. `<freetype>` does the same for MPUs. `as_file="false"` compiles the font into the firmware, `as_file="true"` loads it from a file.
@@ -291,6 +282,12 @@ Register fonts from TTF files in the `<fonts>` block of `globals.xml`. `<bin>` r
 ```
 
 Use them as `text_font="font_body"` in a style or `style_text_font="font_body"` on an element. `range` and `symbols` pick the glyphs of a `<bin>` font. `lv_fallback="<other_font>_data"` looks up missing glyphs in another `<bin>` font: the value is that font's `name` with `_data` added.
+
+A variable font, such as `Inter[opsz,wght].ttf`, works in `<bin>` only at its default weight. Make one static TTF for each weight you need (needs `pip install fonttools`):
+
+```bash
+python3 -m fontTools varLib.instancer "Inter[opsz,wght].ttf" wght=600 opsz=16 -o fonts/Inter-SemiBold.ttf
+```
 
 ### Translations
 
@@ -386,6 +383,15 @@ There is no real LVGL event behind a `{ }` trigger, so do not read `lv_event_get
    `if(lv_streq("count", name)) <name>_set_count(item, lv_xml_atoi(value));`
    Without this line the preview, `screenshot` and the tests ignore the attribute, while the exported C calls the setter. The two differ, with no warning.
 5. Run `lvglpro compile .` after every change in the C files. Without it the preview runs the old C.
+
+### Using the UI in an application
+
+See [Using exported C code](https://lvgl.io/docs/pro/integration/using-exported-c-code). Take the C names from the generated `<project>_gen.h`, not from the XML.
+
+- Call `<project>_init(asset_path)` after `lv_init()` and after the display is created.
+- Init does not load a screen. Load a permanent screen with `lv_screen_load(<screen>)`, and any other with `lv_screen_load(<screen>_create())`.
+- From LVGL v9.6, subjects are pointers: `lv_subject_set_int(subject_volume, 50)`, not `&subject_volume`. In v9.5 they need the `&`.
+- These options are off by default in `lv_conf.h`. Every project needs `LV_USE_OBJ_NAME`. `translations.xml` needs `LV_USE_TRANSLATION`, a `<float>` subject `LV_USE_FLOAT`, a `<tiny_ttf>` font `LV_USE_TINY_TTF`, and a PNG loaded from a file `LV_USE_LODEPNG`.
 
 ## Verifying
 
@@ -496,5 +502,6 @@ A missing reference screenshot is created on the first run. A failed one is save
 - A plain prop expected to update inside a binding: it is read once at creation. Make it `bindable="true"`.
 - `set_subject_event` with a bare `value` that has to be re-evaluated on every fire: use `{ }`.
 - `screen_load_event` on a screen that is not `permanent="true"`.
+- A CSS or Figma shadow blur copied to `shadow_width`: the shadow comes out too small. Start with about twice the blur, then compare a screenshot.
 - `translate_x` or `translate_y` animated inside a parent that can scroll: the moved child makes the content larger, so a scrollbar shows during the animation. Set `scrollable="false"` on the parent.
 - A shadow, an outline, or a slider or arc knob inside a parent that is only as large as its content: the parent clips it. Set `overflow_visible="true"` and an `ext_draw_size` as large as the part that sticks out (for example `ext_draw_size="32"` for a large shadow) on the parent. The grandparent can still clip it, so check each parent up the tree and set both there too, until one is large enough to hold the part.

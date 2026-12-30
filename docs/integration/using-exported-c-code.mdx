@@ -97,23 +97,25 @@ This example creates a subject that formats an integer temperature value with de
 void temperature_to_string_observer_cb(lv_observer_t * observer,
                                         lv_subject_t * subject)
 {
-    int32_t upscaled_value = lv_subject_get_int(&subject_temperature_int);
+    int32_t upscaled_value = lv_subject_get_int(subject_temperature_int);
 
     int32_t int_part = upscaled_value / 10;
     int32_t fract_part = upscaled_value % 10;
 
     char buf[64];
     lv_snprintf(buf, sizeof(buf), "%d.%d", int_part, fract_part);
-    lv_subject_copy_string(&subject_temperature_string, buf);
+    lv_subject_set_string(subject_temperature_string, buf);
 }
 void my_ui_init(const char * asset_path)
 {
     my_ui_init_gen(asset_path);
 
-    lv_subject_add_observer(&subject_temperature_int,
+    lv_subject_add_observer(subject_temperature_int,
                          temperature_to_string_observer_cb, NULL);
 }
 ```
+
+From LVGL v9.6, the exported subjects are pointers (`lv_subject_t *`), so pass them without `&`. In LVGL v9.5 they are plain variables: write `&subject_temperature_int`, and use `lv_subject_copy_string()` instead of `lv_subject_set_string()`.
 
 ### Creating Component Wrappers
 

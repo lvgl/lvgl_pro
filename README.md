@@ -111,7 +111,7 @@ This repository has what an agent needs to write valid LVML:
 
 - [`lvgl_widgets_xml/`](https://github.com/lvgl/lvgl_pro/tree/master/lvgl_widgets_xml): the schema of every built-in widget for each LVGL version (for example `v9.6.0/`), with all properties, styles, and enums.
 - [`examples/`](examples), [`tutorials/`](tutorials), and [`templates/`](templates): real, valid LVML projects.
-- Every new project includes an [`AGENTS.md`](https://github.com/lvgl/lvgl_pro/blob/master/templates/common/AGENTS.md) with the XML syntax and the workflow, skills such as `idea-to-xml`, `figma-to-xml`, and `open-to-xml`, and the LVGL MCP server in `.mcp.json`.
+- Every new project includes an [`AGENTS.md`](https://github.com/lvgl/lvgl_pro/blob/master/templates/common/AGENTS.md) with the XML syntax and the workflow, and the LVGL MCP server in `.mcp.json`.
 
 Learn more about the [CLI](https://lvgl.io/docs/pro/cli) and the [AI workflow](https://lvgl.io/docs/pro/ai).
 

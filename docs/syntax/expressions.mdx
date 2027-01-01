@@ -190,41 +190,88 @@ A Component's `<prop>`s can be read in an expression too. By default a property 
 1. If the expression reads no subject, it is evaluated once, at creation. For example `<lv_label text="{'Hi ' . name}"/>`.
 2. If the expression also reads a subject, the property's value is frozen into the expression at creation, and only the subject keeps it moving. In `<lv_obj hidden="{subject_value > limit}"/>` whatever `limit` was at creation is what `subject_value` is compared against from then on.
 
-Freezing is what lets an instance identify itself inside its own bindings. Every tab below watches the same subject, but compares it to its own `index`:
+Freezing is what lets an instance identify itself inside its own bindings. Every tab below watches the same subject, but compares it to its own `index`. Select `tab.xml` in the file list to see the Component:
+
+<LvglPreview code="right">
 
 ```xml
-<!-- tab.xml -->
+<!-- file: globals.xml -->
+<globals>
+  <subjects>
+    <int name="subject_active_tab" value="1"/>
+  </subjects>
+</globals>
+
+<!-- file: components/tab.xml -->
 <component>
   <api>
     <prop name="index" type="int"/>
   </api>
 
-  <view extends="lv_button" hidden="{subject_active_tab != index}"/>
+  <view extends="lv_obj" width="100%" hidden="{subject_active_tab != index}">
+    <lv_label text="{'This is tab ' . index}"/>
+  </view>
 </component>
+
+<!-- file: screens/main_screen.xml -->
+<screen>
+  <view flex_flow="row_wrap" style_pad_all="20" style_pad_gap="10">
+    <lv_button>
+      <lv_label text="Show 1"/>
+      <set_subject_event subject="subject_active_tab" value="1"/>
+    </lv_button>
+    <lv_button>
+      <lv_label text="Show 2"/>
+      <set_subject_event subject="subject_active_tab" value="2"/>
+    </lv_button>
+
+    <tab index="1"/>
+    <tab index="2"/>
+  </view>
+</screen>
 ```
 
-Add `bindable="true"` to make a property reactive instead:
+</LvglPreview>
+
+Add `bindable="true"` to make a property reactive instead. Now a subject passed to `limit` keeps reaching it, and every expression inside `card` that reads `limit` is re-evaluated. Drag the slider to see it, and select `card.xml` in the file list to see the Component:
+
+<LvglPreview code="right">
 
 ```xml
-<!-- card.xml -->
+<!-- file: globals.xml -->
+<globals>
+  <consts>
+    <int name="const_limit" value="100"/>
+  </consts>
+  <subjects>
+    <int name="subject_current_limit" value="40" min_value="0" max_value="100"/>
+  </subjects>
+</globals>
+
+<!-- file: components/card.xml -->
 <component>
   <api>
     <prop name="limit" type="int" default="10" bindable="true"/>
   </api>
 
-  <view extends="lv_obj">
+  <view extends="lv_obj" width="100%" height="content">
     <lv_label text="{'Limit: ' . limit}"/>
   </view>
 </component>
+
+<!-- file: screens/main_screen.xml -->
+<screen>
+  <view flex_flow="column" style_pad_all="20" style_pad_row="10">
+    <card limit="30"/>                            <!-- a literal -->
+    <card limit="{const_limit / 2}"/>             <!-- computed once, at creation -->
+    <card limit="{subject_current_limit / 2}"/>   <!-- follows the subject -->
+
+    <lv_slider bind_value="subject_current_limit" width="100%"/>
+  </view>
+</screen>
 ```
 
-Now a subject passed to `limit` keeps reaching it, and every expression inside `card` that reads `limit` is re-evaluated:
-
-```xml
-<card limit="30"/>                            <!-- a literal -->
-<card limit="{const_limit / 2}"/>             <!-- computed once, at creation -->
-<card limit="{subject_current_limit / 2}"/>   <!-- follows the subject -->
-```
+</LvglPreview>
 
 A bindable property still accepts a plain value, as the first line shows. `bindable` only adds the ability to follow a subject, it does not require one. See [Bindable properties](./api#bindable-properties) for the C setter and getter it also generates.
 
@@ -233,10 +280,22 @@ A bindable property still accepts a plain value, as the first line shows. `binda
 
 Some widgets (e.g., label, slider) support binding a subject's value directly to the widget. These attributes start with `bind_*` and reference a subject by name, without an expression:
 
+<LvglPreview code="right">
+
 ```xml
-<lv_slider bind_value="some_subject"/>
-<lv_label bind_text="some_subject" bind_text-fmt="%03d Volts"/>
+<screen>
+  <subjects>
+    <int name="some_subject" value="30"/>
+  </subjects>
+
+  <view flex_flow="column" style_pad_all="30" style_pad_row="30">
+    <lv_slider bind_value="some_subject" width="100%"/>
+    <lv_label bind_text="some_subject" bind_text-fmt="%03d Volts"/>
+  </view>
+</screen>
 ```
+
+</LvglPreview>
 
 Most of these are **two way**: the widget can set the subject and the subject can set the widget too. If the subject's value changes, for example because the user dragged the slider, every widget bound to it is updated automatically.
 
@@ -252,17 +311,31 @@ Because a `bind_*` attribute names a subject rather than reading one, an express
 
 `<set_subject_event>` writes a subject when its trigger fires. Its `value` is a literal, or a `{ }` expression evaluated **at every fire**, so it can read the subject it writes:
 
-```xml
-<lv_button>
-  <lv_label text="Reset"/>
-  <set_subject_event subject="subject_count" value="0" trigger="clicked"/>
-</lv_button>
+<LvglPreview code="right">
 
-<lv_button>
-  <lv_label text="More"/>
-  <set_subject_event subject="subject_count" value="{subject_count + 1}" trigger="clicked"/>
-</lv_button>
+```xml
+<screen>
+  <subjects>
+    <int name="subject_count" value="0"/>
+  </subjects>
+
+  <view flex_flow="column" style_pad_all="30" style_pad_row="20">
+    <lv_button>
+      <lv_label text="Reset"/>
+      <set_subject_event subject="subject_count" value="0" trigger="clicked"/>
+    </lv_button>
+
+    <lv_button>
+      <lv_label text="More"/>
+      <set_subject_event subject="subject_count" value="{subject_count + 1}" trigger="clicked"/>
+    </lv_button>
+
+    <lv_label text="{subject_count == 0 ? 'Empty' : 'Count: ' . subject_count}"/>
+  </view>
+</screen>
 ```
+
+</LvglPreview>
 
 A `trigger` also takes a `{ }` **condition**, which fires on every false-to-true change. `{true}` never changes, so it fires once, right after creation. That is how something runs on creation. See [Triggers](./events#triggers) for the whole set, and [Playing timelines](./animations#playing-without-a-click) for the animation cases.
 

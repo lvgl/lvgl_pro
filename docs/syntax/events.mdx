@@ -125,11 +125,13 @@ Both tags support these optional attributes:
 
 Here is an example of both load and create events:
 
+<LvglPreview code="right">
+
 ```xml
-<!-- screen1.xml -->
+<!-- file: screens/screen1.xml -->
 <screen permanent="true">
  <view style_bg_color="0xff7788">
-  <lv_button>
+  <lv_button align="center">
    <lv_label text="Create"/>
    <!-- Create an instance of "screen2" and load it. -->
    <screen_create_event screen="screen2" anim_type="over_right" duration="500" delay="1000"/>
@@ -137,10 +139,10 @@ Here is an example of both load and create events:
  </view>
 </screen>
 
-<!-- screen2.xml -->
+<!-- file: screens/screen2.xml -->
 <screen>
  <view style_bg_color="0x77ff88">
-  <lv_button>
+  <lv_button align="center">
    <lv_label text="Load"/>
    <!-- Load an already created instance of screen1. -->
    <screen_load_event screen="screen1"/>
@@ -149,19 +151,31 @@ Here is an example of both load and create events:
 </screen>
 ```
 
+</LvglPreview>
+
 
 ## Set a Subject Value
 
 `<set_subject_event>` writes a [subject](./expressions) when the trigger fires:
 
+<LvglPreview code="right">
+
 ```xml
-<view>
- <lv_button width="200" height="100">
-  <set_subject_event subject="subject_count" value="{subject_count + 1}" trigger="clicked"/>
-  <lv_label text="One more"/>
- </lv_button>
-</view>
+<screen>
+ <subjects>
+  <int name="subject_count" value="0"/>
+ </subjects>
+
+ <view>
+  <lv_button width="200" height="100" align="center">
+   <set_subject_event subject="subject_count" value="{subject_count + 1}" trigger="clicked"/>
+   <lv_label text="{'One more than ' . subject_count}" align="center"/>
+  </lv_button>
+ </view>
+</screen>
 ```
+
+</LvglPreview>
 
 It takes three attributes:
 
@@ -213,6 +227,8 @@ Specify a `target` UI element and select one of its `timeline`s to play. If `tar
 
 This example defines a timeline, and plays it on itself.
 
+<LvglPreview code="right">
+
 ```xml
 <component>
 	<animations>
@@ -230,6 +246,8 @@ This example defines a timeline, and plays it on itself.
 	</view>
 </component>
 ```
+
+</LvglPreview>
 
 Optionally a `delay` property can be set as well (in milliseconds), and the timeline can be played in reversed too:
 ```xml

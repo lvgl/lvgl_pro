@@ -89,10 +89,12 @@ The properties of child elements can be adjusted directly:
 <my_button x="10" width="200"/>
 ```
 
-However, you can also define custom properties in the [`api` tag](./api). These properties can then be passed to any properties of the children by referencing them in `{ }`. For example:
+However, you can also define custom properties in the [`api` tag](./api). These properties can then be passed to any properties of the children by referencing them in `{ }`. In this example `my_button.xml` defines the property, and the screen sets it. Select the files in the file list to see both:
+
+<LvglPreview code="right">
 
 ```xml
-<!-- my_button.xml -->
+<!-- file: components/my_button.xml -->
 <component>
   <api>
     <prop name="btn_text" type="string"/>
@@ -102,20 +104,18 @@ However, you can also define custom properties in the [`api` tag](./api). These 
     <lv_label text="{btn_text}"/>
   </view>
 </component>
-```
 
-And it can be used like:
-
-```xml
-<!-- my_list.xml -->
-<component>
-  <view>
+<!-- file: screens/main_screen.xml -->
+<screen>
+  <view flex_flow="column" style_pad_all="20">
     <my_button btn_text="First"/>
     <my_button btn_text="Second"/>
     <my_button btn_text="Third"/>
   </view>
-</component>
+</screen>
 ```
+
+</LvglPreview>
 
 ### Optional properties
 
@@ -142,8 +142,10 @@ The following examples demonstrate parameter passing, styles, and constants in C
 
 ### Advanced Component with Styles and Constants
 
+<LvglPreview code="right">
+
 ```xml
-<!-- red_button.xml -->
+<!-- file: components/red_button.xml -->
 <component>
   <api>
     <prop type="string" name="btn_text" default="None"/>
@@ -154,7 +156,7 @@ The following examples demonstrate parameter passing, styles, and constants in C
   </consts>
 
   <styles>
-    <style name="pressed_style" border_width="{thin}" border_color="0xff0000"/>
+    <style name="pressed_style" border_width="{thin}" border_color="0x000000"/>
   </styles>
 
   <view extends="lv_button" style_radius="0" style_bg_color="0xff0000">
@@ -163,4 +165,11 @@ The following examples demonstrate parameter passing, styles, and constants in C
     <h3 text="{btn_text}" y="40"/>
   </view>
 </component>
+
+<!-- file: components/h3.xml -->
+<component>
+  <view extends="lv_label" style_text_color="0xffff00"/>
+</component>
 ```
+
+</LvglPreview>

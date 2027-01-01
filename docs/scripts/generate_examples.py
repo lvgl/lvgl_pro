@@ -17,8 +17,8 @@ Steps:
 1. Run `lvglpro generate examples/lvgl_pro`, producing the project's normal
    export in place.
 2. Copy into `docs/examples/`: every `screens/*.xml`, each
-   `screens/lv_example_*_gen.c` as `lv_example_*.c`, and the generated font and
-   image data.
+   `screens/lv_example_*_gen.c` as `lv_example_*.c`, the generated font and
+   image data, and `globals.xml` with the source fonts and images it names.
 3. Run the `cleanup_examples.py` transformations over the copy.
 4. Write `docs/examples/lv_examples.h` declaring every example's prototype —
    the header each cleaned `.c` includes via `../lv_examples.h`.
@@ -144,8 +144,9 @@ def copy_to_out(out_dir: Path) -> list[Path]:
 
     Per-example `.c` files lose the `_gen` suffix on the way over, and the
     `_gen.h` headers are not copied at all — every prototype lives in the shared
-    `lv_examples.h`. The `.xml` beside each example comes too, because the docs
-    site renders it as the XML tab.
+    `lv_examples.h`. The `.xml` beside each example comes too, and so do
+    `globals.xml` and the source fonts and images, because `<LvglPreview>` runs
+    the XML on the docs site.
 
     The destination is cleared first, so an example deleted from the project
     does not linger here. Returns the copied `.c` paths.
@@ -165,11 +166,13 @@ def copy_to_out(out_dir: Path) -> list[Path]:
     for xml in sorted(PROJECT_SCREENS_DIR.glob("*.xml")):
         shutil.copyfile(xml, screens_out / xml.name)
 
+    shutil.copyfile(PROJECT_DIR / "globals.xml", out_dir / "globals.xml")
+
     for asset_dir in ASSET_DIRS:
-        for data_c in sorted((PROJECT_DIR / asset_dir).glob("*.c")):
+        for asset in sorted((PROJECT_DIR / asset_dir).iterdir()):
             dst_dir = out_dir / asset_dir
             dst_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(data_c, dst_dir / data_c.name)
+            shutil.copyfile(asset, dst_dir / asset.name)
 
     return copied
 

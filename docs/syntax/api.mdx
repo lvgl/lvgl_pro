@@ -88,8 +88,31 @@ It's also possible to change the basic `lv_obj` properties on the slots, such as
 
 The example below shows it in practice:
 
+<LvglPreview code="right">
+
 ```xml
-<!-- simple_screen.xml -->
+<!-- file: components/main_page.xml -->
+<component>
+  <styles>
+    <style name="style_thin_border" border_width="1" border_color="0x800"/>
+  </styles>
+  <view extends="simple_screen" width="100%">
+
+    <!-- Add some children to the slot and also change some basic properties -->
+    <simple_screen-icon_area style_bg_color="0x333" height="content">
+      <lv_led width="20" height="20" color="0xff0000"/>
+      <lv_led width="20" height="20" color="0x00ff00"/>
+    </simple_screen-icon_area>
+
+    <!-- Besides a label add a child too -->
+    <simple_screen-content_area>
+      <style name="style_thin_border"/>
+      <lv_label text="Some content"/>
+    </simple_screen-content_area>
+  </view>
+</component>
+
+<!-- file: components/simple_screen.xml -->
 <component>
   <api>
     <slot name="icon_area"/>
@@ -101,28 +124,9 @@ The example below shows it in practice:
     <lv_obj name="content_area" width="100%" flex_grow="1" flex_flow="column"/>
   </view>
 </component>
-
-<!-- main_screen.xml -->
-<component>
-  <styles>
-    <style name="style_thin_border" border_width="1" border_color="0x800"/>
-  </styles>
-  <view extends="simple_screen" width="100%">
-
-    <!-- Add some children to the slot and also change some basic properties -->
-    <simple_screen-icon_area style_bg_color="0x333" height="content">
-      <lv_image src="img1"/>
-      <lv_image src="img2"/>
-    </simple_screen-icon_area>
-
-    <!-- Besides a label add a child too -->
-    <simple_screen-content_area>
-      <style name="style_thin_border"/>
-      <lv_label text="Some content"/>
-    </simple_screen-content_area>
-  </view>
-</component>
 ```
+
+</LvglPreview>
 
 ### Local subjects
 
@@ -131,15 +135,18 @@ Requires **LVGL Pro Editor v2.1** and **LVGL v9.6**.
 </Callout>
 
 
-Components and Screens can declare local subjects to hold their own internal state and bind properties to it. Each instance gets its own copy, so two instances never share it.
+Components and Screens can declare local subjects to hold their own internal state and bind properties to it. Each instance gets its own copy, so two instances never share it. Select `counter.xml` in the file list to see the Component.
+
+<LvglPreview code="right">
 
 ```xml
+<!-- file: components/counter.xml -->
 <component>
   <subjects>
     <int name="count" value="0"/>
   </subjects>
 
-  <view flex_flow="column">
+  <view extends="lv_obj" width="content" height="content" flex_flow="column">
     <lv_button>
       <set_subject_event trigger="clicked" subject="count" value="{count + 1}"/>
       <lv_label text="{'Clicked ' . count . ' times'}"/>
@@ -147,7 +154,18 @@ Components and Screens can declare local subjects to hold their own internal sta
     <lv_label hidden="{count &lt; 5}" text="Too many clicks"/>
   </view>
 </component>
+
+<!-- file: screens/main_screen.xml -->
+<screen>
+  <view flex_flow="column" style_pad_all="20">
+    <!-- Each one counts on its own -->
+    <counter/>
+    <counter/>
+  </view>
+</screen>
 ```
+
+</LvglPreview>
 
 Learn more about data binding and expressions on the [Expressions page](./expressions).
 
@@ -160,10 +178,12 @@ Under the hood a variant is an int-typed [local subject](#local-subjects) whose 
 
 In an expression, compare a variant with one of its own options, for example `{tone == danger}`. The option is looked up in that variant, so two variants of a Component can have an option of the same name. See [Variants in expressions](./expressions#variants).
 
+Select `badge.xml` in the file list to see the Component:
 
-`badge.xml`
+<LvglPreview code="right">
 
 ```xml
+<!-- file: components/badge.xml -->
 <component>
   <api>
     <variants>
@@ -175,25 +195,33 @@ In an expression, compare a variant with one of its own options, for example `{t
     <style name="style_danger" bg_color="0xff0000" text_color="0xffffff"/>
   </styles>
 
-  <view extends="lv_obj" width="content" height="content">
+  <view extends="lv_obj" width="content" height="content" flex_flow="row">
     <style name="style_danger" enabled="{tone == danger}"/>
     <lv_label name="label" text="Ready"/>
-    <lv_image name="alert_icon" src="img_alert" hidden="{tone == normal}"/>
+    <lv_label name="alert_icon" text="!" hidden="{tone == normal}"/>
   </view>
 </component>
-```
 
-`screen1.xml`
-
-```xml
+<!-- file: screens/screen1.xml -->
 <screen>
-  <view flex_flow="row">
+  <subjects>
+    <int name="subject_alarm_count" value="0"/>
+  </subjects>
+
+  <view flex_flow="row_wrap" style_pad_all="20" style_pad_gap="10">
     <badge/>                 <!-- `normal`, the default -->
     <badge tone="danger"/>
     <badge tone="{subject_alarm_count > 0 ? danger : normal}"/>
+
+    <lv_button>
+      <lv_label text="Add an alarm"/>
+      <set_subject_event subject="subject_alarm_count" value="{subject_alarm_count + 1}"/>
+    </lv_button>
   </view>
 </screen>
 ```
+
+</LvglPreview>
 
 Every variant also gets an exported C API: an enum for its options, and a setter and getter pair.
 

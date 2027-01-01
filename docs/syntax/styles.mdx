@@ -17,11 +17,13 @@ In the `<styles>` section, styles and their properties can be defined. The style
 
 The `<styles>` can be defined in the UI elements' XML file, or in `globals.xml`. 
 
-It looks like this in the practice
+This example defines two styles, and references them in the `view`:
+
+<LvglPreview code="right">
 
 ```xml
-<component> <!-- Could be <widget> or <screen> too -->
-<styles>
+<screen> <!-- Could be <widget> or <component> too -->
+  <styles>
     <style name="style_red"
            help="Red border"
            border_width="2px"
@@ -31,24 +33,19 @@ It looks like this in the practice
            help="Blue background"
            bg_opa="50%"
            bg_color="0x00f"/>
+  </styles>
 
-    <style name="style_large_text"
-           help="Big blue text"/>
-</styles>
-</component>
+  <view>
+    <lv_slider value="20" align="center">
+      <style name="style_red"/>
+      <style name="style_blue_bg" selector="knob"/>
+      <style name="style_blue_bg" selector="knob|focused"/>
+    </lv_slider>
+  </view>
+</screen>
 ```
 
-Styles can be referenced in the `view` like this:
-
-```xml
-<view>
- <lv_slider value="20">
-  <style name="style_red"/>
-  <style name="style_blue_bg" selector="knob"/>
-  <style name="style_blue_bg" selector="knob|focused"/>
- </lv_slider>
-</view>
-```
+</LvglPreview>
 
 As shown in the example, parts and states can be set using `selector`.
 
@@ -60,22 +57,31 @@ As shown in the example, parts and states can be set using `selector`.
 
 By default the properties of a style are applied immediately when the widget's state changes. A `<transition>` child of a `<style>` animates the listed properties instead:
 
+<LvglPreview code="right">
+
 ```xml
-<styles>
+<screen>
+  <styles>
     <style name="style_button" bg_color="0x0088ff" transform_scale_x="256">
-        <transition props="bg_color transform_scale_x" duration="300"/>
+      <transition props="bg_color transform_scale_x" duration="300"/>
     </style>
 
     <style name="style_button_pressed" bg_color="0x004488" transform_scale_x="230">
-        <transition props="bg_color transform_scale_x" duration="80"/>
+      <transition props="bg_color transform_scale_x" duration="80"/>
     </style>
-</styles>
+  </styles>
 
-<view extends="lv_button">
-    <style name="style_button"/>
-    <style name="style_button_pressed" selector="pressed"/>
-</view>
+  <view>
+    <lv_button align="center">
+      <style name="style_button"/>
+      <style name="style_button_pressed" selector="pressed"/>
+      <lv_label text="Press me"/>
+    </lv_button>
+  </view>
+</screen>
 ```
+
+</LvglPreview>
 
 `<transition>` supports these properties:
 
@@ -117,20 +123,32 @@ Instead of adding a style unconditionally, let an expression decide whether it a
 
 A typical use case is light/dark theme switching:
 
-```xml
-<component>
- <styles>
-  <style name="style_base" bg_color="0xeee" text_color="0x111" radius="20" />
-  <style name="style_dark" bg_color="0x333" text_color="0xeee" />
- </styles>
+<LvglPreview code="right">
 
- <view extends="lv_button">
-  <style name="style_base" />
-  <style name="style_dark" enabled="{subject_dark_theme_on}"/>
-  <lv_label text="Apply"/>
- </view>
-</component>
+```xml
+<screen>
+  <subjects>
+    <int name="subject_dark_theme_on" value="0"/>
+  </subjects>
+
+  <styles>
+    <style name="style_base" bg_color="0xeee" text_color="0x111" radius="20"/>
+    <style name="style_dark" bg_color="0x333" text_color="0xeee"/>
+  </styles>
+
+  <view flex_flow="column" style_pad_all="30" style_pad_row="30">
+    <lv_switch bind_checked="subject_dark_theme_on"/>
+
+    <lv_button>
+      <style name="style_base"/>
+      <style name="style_dark" enabled="{subject_dark_theme_on == 1}"/>
+      <lv_label text="Apply"/>
+    </lv_button>
+  </view>
+</screen>
 ```
+
+</LvglPreview>
 
 A few details:
 

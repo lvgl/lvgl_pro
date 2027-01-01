@@ -167,12 +167,43 @@ Condition triggers require **LVGL Pro Editor v2.1** and **LVGL v9.6**.
 <play_timeline_event timeline="timeline_intro" target="self" trigger="{autoplay}"/>
 ```
 
-A condition on a [subject](./expressions) keeps watching. The same timeline `reverse`d on the inverted condition gives a continuous in and out:
+A condition on a [subject](./expressions) keeps watching. The same timeline `reverse`d on the inverted condition gives a continuous in and out. Select `menu.xml` in the file list to see the Component:
+
+<LvglPreview code="right">
 
 ```xml
-<play_timeline_event timeline="timeline_open" target="self" trigger="{subject_menu_open}"/>
-<play_timeline_event timeline="timeline_open" target="self" trigger="{!subject_menu_open}" reverse="true"/>
+<!-- file: globals.xml -->
+<globals>
+  <subjects>
+    <int name="subject_menu_open" value="0"/>
+  </subjects>
+</globals>
+
+<!-- file: components/menu.xml -->
+<component>
+  <animations>
+    <timeline name="timeline_open">
+      <animation prop="translate_x" target="self" start="-200" end="0" duration="300" easing="ease_out"/>
+    </timeline>
+  </animations>
+
+  <view extends="lv_obj" width="180" height="100%" style_translate_x="-200">
+    <lv_label text="Menu"/>
+    <play_timeline_event timeline="timeline_open" target="self" trigger="{subject_menu_open}"/>
+    <play_timeline_event timeline="timeline_open" target="self" trigger="{!subject_menu_open}" reverse="true"/>
+  </view>
+</component>
+
+<!-- file: screens/main_screen.xml -->
+<screen>
+  <view>
+    <menu/>
+    <lv_switch bind_checked="subject_menu_open" align="top_right" x="-20" y="20"/>
+  </view>
+</screen>
 ```
+
+</LvglPreview>
 
 The condition can be any expression, so a threshold or a comparison against the Component's own property works just as well:
 
